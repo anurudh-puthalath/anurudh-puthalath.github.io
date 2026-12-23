@@ -1,7 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import data from "../src/content/profile.json";
-import { neverWords } from "./guard";
+import { neverWords, phoneNumbers } from "./guard";
+import { advanceEm } from "../src/lib/wordmark";
 
 const html = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
 
@@ -34,7 +35,7 @@ describe("built page", () => {
 
   test("has no phone number in the HTML", () => {
     const text = html.replace(/<[^>]+>/g, " ").replace(/\b\d{4}-\d{2}-\d{2}\b/g, " "); // ISO dates are not phone numbers
-    expect(text).not.toMatch(/\+?\d[\d\s-]{8,}\d/);
+    expect(phoneNumbers(text)).toEqual([]);
   });
 
   test("has title, description, canonical and og:title", () => {
@@ -83,13 +84,25 @@ describe("sections", () => {
     expect(css).toMatch(/\.row:not\(\[open\]\)\s*\.row__body\s*\{\s*display:\s*none/);
   });
 
-  test("heading rules start hidden only when the reveal script has run", () => {
-    expect(css).toMatch(/\.js-reveal [^{]*h2:not\(\.is-in\):after\{transform:scaleX\(0\)/);
+  test("heading dimension lines start undrawn only when the reveal script has run", () => {
+    expect(css).toMatch(/\.js-reveal [^{]*h2:not\(\.is-in\) \.dim__line\{transform:scaleX\(0\)/);
     expect(html).toContain("js-reveal");
   });
 
-  test("the title block ends with the sheet number", () => {
-    expect(html).toContain("Sheet 1 of 1");
+  test("the title block fills a three-by-three grid", () => {
+    const block = html.slice(html.indexOf('class="titleblock"'));
+    expect(block.match(/<dt>/g)?.length).toBe(9);
+  });
+
+  test("each section heading carries a dimension line labelled with its true width in font units", () => {
+    const heads = [...html.matchAll(/<h2[^>]*>([^<]+)<span class="dim"[^>]*>.*?<span class="dim__label">(\d+)<\/span>/g)];
+    expect(heads.map((m) => m[1].trim())).toEqual(["Work since 2021", "SmartPass", "Skills and education"]);
+    for (const [, text, label] of heads) expect(Number(label)).toBe(Math.round(advanceEm(text.trim(), -0.022) * 1000));
+  });
+
+  test("the margin ruler links every section", () => {
+    const ruler = html.slice(html.indexOf('class="ruler"'), html.indexOf("</nav>", html.indexOf('class="ruler"')));
+    expect([...ruler.matchAll(/href="#([a-z]+)"/g)].map((m) => m[1])).toEqual(["work", "projects", "skills", "contact"]);
   });
 });
 

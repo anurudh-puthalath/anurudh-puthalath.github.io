@@ -2,9 +2,10 @@
 import { profile } from "../content/profile";
 import { span } from "../lib/dates";
 import Figure from "./Figure.astro";
+import Dim from "./Dim.astro";
 ---
 <section class="section container" id="work" aria-labelledby="work-title">
-  <h2 id="work-title">Work since 2021</h2>
+  <h2 id="work-title">Work since 2021<Dim text="Work since 2021" /></h2>
   <div class="work">
   <div class="set">
     {profile.work.map((job) => (
@@ -29,7 +30,7 @@ import Figure from "./Figure.astro";
       </details>
     ))}
   </div>
-  <Figure name="capacity" fine="Point higher on the rack to add servers" touch="Tap higher on the rack to add servers" label="Servers" />
+  <Figure name="capacity" fine="Point higher to add servers" touch="Tap higher to add servers" label="Servers" />
   </div>
 </section>
 

@@ -1,0 +1,44 @@
+---
+// A drawing-border ruler down the left margin on wide screens: a tick per section, a coral marker that follows the scroll.
+const stops = [
+  { id: "work", label: "Work" },
+  { id: "projects", label: "SmartPass" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
+];
+---
+<nav class="ruler" aria-label="Page">
+  <ol>
+    {stops.map((s, i) => <li style={`--i:${i}`}><a href={`#${s.id}`}>{s.label}</a></li>)}
+  </ol>
+  <span class="ruler__marker" aria-hidden="true"></span>
+</nav>
+
+<script>
+  const ruler = document.querySelector<HTMLElement>(".ruler");
+  const marker = ruler?.querySelector<HTMLElement>(".ruler__marker");
+  const ticks = [...(ruler?.querySelectorAll<HTMLAnchorElement>("a") ?? [])];
+  let frame = 0;
+
+  const span = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  function layout() {
+    if (!ruler || getComputedStyle(ruler).display === "none") return;
+    const h = ruler.clientHeight;
+    for (const a of ticks) {
+      const target = document.getElementById(a.hash.slice(1));
+      if (target) a.parentElement!.style.setProperty("--t", `${Math.min(1, target.offsetTop / span()) * h}px`);
+    }
+    follow();
+  }
+  function follow() {
+    frame = 0;
+    if (!ruler || !marker) return;
+    marker.style.transform = `translateY(${(scrollY / span()) * ruler.clientHeight}px)`;
+    let current: HTMLAnchorElement | undefined;
+    for (const a of ticks) { const t = document.getElementById(a.hash.slice(1)); if (t && t.getBoundingClientRect().top < innerHeight * 0.5) current = a; }
+    for (const a of ticks) a.toggleAttribute("aria-current", a === current);
+  }
+  addEventListener("scroll", () => { frame ||= requestAnimationFrame(follow); }, { passive: true });
+  addEventListener("resize", layout);
+  document.fonts.ready.then(layout);
+</script>

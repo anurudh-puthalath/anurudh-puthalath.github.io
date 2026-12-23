@@ -71,9 +71,7 @@
       "summary": "QR check-in app and admin app built for campus-wide use at NIT Puducherry, agreed with the dean, never launched",
       "stack": [
         "Flutter",
-        "Firebase Auth (phone OTP, Google sign-in)",
-        "Realtime Database",
-        "Crashlytics",
+        "Firebase",
         "Provider"
       ],
       "links": [

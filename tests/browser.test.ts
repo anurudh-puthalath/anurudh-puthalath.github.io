@@ -75,4 +75,20 @@ describe.skipIf(!CHROME)("on a phone", () => {
     };
     expect(await size(600)).toBeLessThanOrEqual(await size(1280));
   }, 30_000);
+
+  test("on a wide screen the ruler's marker follows the scroll, and on a phone the ruler is hidden", async () => {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1440, height: 900 });
+    await page.goto(base, { waitUntil: "networkidle0" });
+    const y = () => page.$eval(".ruler__marker", (e) => new DOMMatrix(getComputedStyle(e).transform).m42);
+    const top = await y();
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await new Promise((r) => setTimeout(r, 300));
+    expect(await y()).toBeGreaterThan(top + 100);
+    const phone = await browser.newPage();
+    await phone.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+    await phone.goto(base, { waitUntil: "networkidle0" });
+    expect(await phone.$eval(".ruler", (e) => getComputedStyle(e).display)).toBe("none");
+  }, 30_000);
 });
+

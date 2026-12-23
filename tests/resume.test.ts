@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { neverWords } from "./guard";
+import { neverWords, phoneNumbers } from "./guard";
 
 const pdf = new URL("../public/resume.pdf", import.meta.url).pathname;
 const text = existsSync(pdf) ? execFileSync("pdftotext", ["-layout", pdf, "-"], { encoding: "utf8" }) : "";
@@ -14,7 +14,7 @@ describe("site resume", () => {
   });
 
   test("has no phone number", () => {
-    expect(text).not.toMatch(/\+?\d[\d\s-]{8,}\d/);
+    expect(phoneNumbers(text)).toEqual([]);
   });
 
   test("names no blocked word", () => {

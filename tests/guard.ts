@@ -12,3 +12,7 @@ const words = (text: string) => text.split(/[^A-Za-z]+/).filter(Boolean);
 export const neverWords = (text: string) => words(text).filter((w) => NEVER.has(hash(w)));
 /** Words that may sit in the skills list but not in a heading, title or summary. */
 export const notProminentWords = (text: string) => words(text).filter((w) => NOT_PROMINENT.has(hash(w)));
+
+/** A run of digits, spaces and hyphens holding ten or more digits: the shape of a phone number, not a year beside a count. */
+export const phoneNumbers = (text: string) =>
+  (text.match(/\+?\d[\d\s-]{8,}\d/g) ?? []).filter((run) => run.replace(/\D/g, "").length >= 10);

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import { profileSchema } from "../src/content/schema";
-import { neverWords, notProminentWords } from "./guard";
+import { neverWords, notProminentWords, phoneNumbers } from "./guard";
 
 const raw = readFileSync(new URL("../src/content/profile.json", import.meta.url), "utf8");
 const data = JSON.parse(raw);
@@ -20,7 +20,7 @@ describe("profile content", () => {
   });
 
   test("contains no phone number", () => {
-    expect(raw).not.toMatch(/\+?\d[\d\s-]{8,}\d/);
+    expect(phoneNumbers(raw)).toEqual([]);
   });
 
   test("never names a blocked word", () => {
