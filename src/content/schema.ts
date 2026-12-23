@@ -23,7 +23,7 @@ const project = z.object({
 export const profileSchema = z.object({
   name: text,
   role: text,
-  hero: z.object({ headline: text, sentence: text }),
+  hero: z.object({ sentence: text }),
   contact: z.object({
     email: z.email(),
     linkedin: url,

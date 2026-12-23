@@ -10,12 +10,12 @@ describe("profile content", () => {
     expect(() => profileSchema.parse(data)).not.toThrow();
   });
 
-  test("rejects a profile missing hero.headline", () => {
+  test("rejects a profile missing hero.sentence", () => {
     const broken = structuredClone(data);
-    delete broken.hero.headline;
+    delete broken.hero.sentence;
     const result = profileSchema.safeParse(broken);
     expect(result.success).toBe(false);
-    expect(result.error?.issues.map((i) => i.path.join("."))).toContain("hero.headline");
+    expect(result.error?.issues.map((i) => i.path.join("."))).toContain("hero.sentence");
   });
 
   test("contains no phone number", () => {
@@ -31,7 +31,6 @@ describe("profile content", () => {
     const p = profileSchema.parse(data);
     const prominent = [
       p.role,
-      p.hero.headline,
       p.hero.sentence,
       ...p.work.flatMap((job) => [job.title, job.summary, ...job.groups.map((g) => g.title)]),
     ].join(" | ");

@@ -39,3 +39,32 @@ describe("built page", () => {
     expect(html).toMatch(/<meta property="og:title" content="[^"]+"/);
   });
 });
+
+describe("hero", () => {
+  const hero = html.slice(html.indexOf('id="top"'), html.indexOf('id="work"'));
+
+  test("sets the name as the h1, one line per word", () => {
+    expect(hero).toMatch(/<h1[^>]*aria-label="Anurudh Puthalath"/);
+    expect(hero.match(/class="wm__line"/g)?.length).toBe(2);
+  });
+
+  test("draws four guides per line, hidden from screen readers", () => {
+    expect(hero.match(/class="wm__guide"/g)?.length).toBe(8);
+    expect(hero).toMatch(/class="wm__guides" aria-hidden="true"/);
+  });
+
+  test("readouts state the font's real metrics", () => {
+    for (const r of ["Ascender 800", "Cap height 700", "x-height 520", "Baseline 0"]) expect(hero).toContain(r);
+    expect(hero).not.toContain("Descender");
+  });
+
+  test("names the face and its units in a caption strip", () => {
+    expect(hero).toContain("Hedvig Letters Serif, units of 1000");
+  });
+
+  test("carries only the name, one sentence and the actions", () => {
+    expect(hero.match(/<p\b/g)?.length).toBe(2);
+    expect(hero).toContain(data.hero.sentence);
+    expect(hero).toMatch(/class="btn btn--primary[^"]*" href="mailto:/);
+  });
+});

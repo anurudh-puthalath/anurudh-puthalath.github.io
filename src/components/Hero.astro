@@ -1,16 +1,107 @@
 ---
 import { profile } from "../content/profile";
 import { hasPublicFile } from "../lib/assets";
-const { name, role, hero, contact } = profile;
+import { readMetrics, guideOffsets } from "../lib/wordmark";
+
+const { name, hero, contact } = profile;
 const resume = hasPublicFile(contact.resume);
+const m = readMetrics();
+const g = guideOffsets(m);
+const words = name.split(" ");
+// Ascender and cap height sit 0.1em apart, so their readouts go on opposite sides of their rules.
+const guides = [
+  { y: g.ascender, side: "above", full: `Ascender ${m.ascender}`, short: `Asc ${m.ascender}` },
+  { y: g.capHeight, side: "below", full: `Cap height ${m.capHeight}`, short: `Cap ${m.capHeight}` },
+  { y: g.xHeight, side: "below", full: `x-height ${m.xHeight}`, short: `x ${m.xHeight}` },
+  { y: g.baseline, side: "above", full: "Baseline 0", short: "Base 0" },
+];
 ---
-<section class="hero container" id="top" aria-labelledby="hero-name">
-  <h1 class="hero__name" id="hero-name">{name}</h1>
-  <p class="hero__role">{role}</p>
-  <p class="hero__headline">{hero.headline}</p>
-  <p class="lead">{hero.sentence}</p>
-  <p class="actions">
-    <a class="btn btn--primary" href={`mailto:${contact.email}`}>Email me</a>
-    {resume && <a class="btn" href={contact.resume} download>Resume</a>}
-  </p>
+<section class="hero proof" id="top" aria-labelledby="hero-name">
+  <div class="container hero__inner">
+    <h1 class="wm" id="hero-name" aria-label={name} data-upm={m.upm}>
+      <span class="wm__caption" aria-hidden="true">
+        <span><span class="r-full">Hedvig Letters Serif, units of {m.upm}</span><span class="r-short">Units of {m.upm}</span></span>
+        <span><span class="hint--fine">Point at a letter to measure it</span><span class="hint--touch">Tap a letter to measure it</span></span>
+      </span>
+      {words.map((word, i) => (
+        <span class="wm__line">
+          <span class="wm__word">{word}</span>
+          <span class="wm__guides" aria-hidden="true">
+            {guides.map((guide, j) => (
+              <span class="wm__guide" style={`--y:${guide.y.toFixed(4)};--i:${i * guides.length + j}`}>
+                <span class={`wm__readout wm__readout--${guide.side}`}><span class="r-full">{guide.full}</span><span class="r-short">{guide.short}</span></span>
+              </span>
+            ))}
+          </span>
+        </span>
+      ))}
+      <span class="wm__measure" aria-hidden="true" hidden><span class="wm__measure-label"></span></span>
+    </h1>
+    <div class="hero__text">
+      <p class="hero__claim">{hero.sentence}</p>
+      <p class="actions">
+        <a class="btn btn--primary crop" href={`mailto:${contact.email}`}>Email me</a>
+        {resume && <a class="btn crop" href={contact.resume} download>Resume</a>}
+      </p>
+    </div>
+  </div>
 </section>
+
+<script>
+  import { pxToUnits } from "../lib/units";
+
+  const wm = document.querySelector<HTMLElement>(".wm");
+  const box = wm?.querySelector<HTMLElement>(".wm__measure");
+  const label = box?.querySelector<HTMLElement>(".wm__measure-label");
+  const firstWord = wm?.querySelector(".wm__word")?.firstChild;
+
+  function charAt(x: number, y: number): Range | null {
+    const doc = document as Document & { caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node; offset: number } | null };
+    const pos = doc.caretPositionFromPoint?.(x, y);
+    const fallback = pos ? null : document.caretRangeFromPoint?.(x, y);
+    const node = pos?.offsetNode ?? fallback?.startContainer;
+    const offset = pos?.offset ?? fallback?.startOffset ?? 0;
+    if (!node || node.nodeType !== Node.TEXT_NODE || !node.parentElement?.closest(".wm__word")) return null;
+    const text = node.textContent ?? "";
+    for (const start of [offset, offset - 1]) {
+      if (start < 0 || start >= text.length) continue;
+      const range = document.createRange();
+      range.setStart(node, start);
+      range.setEnd(node, start + 1);
+      const r = range.getBoundingClientRect();
+      if (x >= r.left && x <= r.right) return range;
+    }
+    return null;
+  }
+
+  function show(range: Range) {
+    if (!wm || !box || !label) return;
+    const r = range.getBoundingClientRect();
+    const host = wm.getBoundingClientRect();
+    const line = range.startContainer.parentElement!.closest<HTMLElement>(".wm__line")!.getBoundingClientRect();
+    const size = parseFloat(getComputedStyle(wm).fontSize);
+    box.style.transform = `translate(${r.left - host.left}px, ${line.top - host.top + size * 0.93}px)`;
+    box.style.width = `${r.width}px`;
+    label.textContent = `${range.toString()} ${pxToUnits(r.width, size, Number(wm.dataset.upm))}`;
+    box.hidden = false;
+  }
+
+  function rest() {
+    if (!firstWord) return;
+    const range = document.createRange();
+    range.setStart(firstWord, 0);
+    range.setEnd(firstWord, 1);
+    show(range);
+  }
+
+  function measure(e: PointerEvent) {
+    const range = charAt(e.clientX, e.clientY);
+    if (range) show(range);
+  }
+
+  wm?.addEventListener("pointermove", measure);
+  wm?.addEventListener("pointerdown", measure);
+  wm?.addEventListener("pointerleave", rest);
+  document.fonts.ready.then(rest);
+  addEventListener("resize", rest);
+</script>
