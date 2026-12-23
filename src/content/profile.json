@@ -1,0 +1,91 @@
+{
+  "name": "Anurudh Puthalath",
+  "role": "Software Engineer",
+  "hero": {
+    "headline": "I build the systems apps run on.",
+    "sentence": "Python, AWS and Terraform at Runo, plus the Flutter app on top."
+  },
+  "contact": {
+    "email": "anurudhmanosh123@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/anurudh-puthalath",
+    "github": "https://github.com/anurudh-puthalath",
+    "resume": "/resume.pdf",
+    "location": { "base": "Hyderabad", "openTo": ["Bengaluru", "the UAE"] }
+  },
+  "work": [
+    {
+      "company": "Runo",
+      "title": "Software Development Engineer (SDE-1)",
+      "place": "Hyderabad",
+      "start": "2023-08",
+      "end": null,
+      "summary": "B2B call-tracking CRM used by 10,000+ businesses; 50K+ downloads and a 4.8 rating on Google Play.",
+      "groups": [
+        {
+          "title": "Platform and infrastructure",
+          "bullets": [
+            "Wrote the Terraform and Bitbucket Pipelines for the stack; capacity scales by changing one pipeline variable, and deploys run over AWS SSM instead of SSH.",
+            "Automated Elastic IP rotation as a one-click pipeline job after tracing outbound call failures to carrier IP blocking.",
+            "Wrote provisioning REST APIs in Python on AWS Lambda for companies, users and telephony providers.",
+            "Built a Python WebSocket bridge from Airtel calls into LiveKit for an AI voice agent; one client made 50% more calls.",
+            "Sole engineer on Runo's self-hosted calling platform (Docker on AWS EC2, with a Flutter WebRTC client), which replaced a paid vendor; about 300 calls a day across 10 companies.",
+            "Built Airtel IQ two-leg click-to-call with carrier-side recording: 100% recording coverage, used by Runo's largest client (500+ licenses)."
+          ]
+        },
+        {
+          "title": "Flutter app",
+          "bullets": [
+            "Introduced the app's first architecture (folder structure, MVVM, Provider) and lint rules, which made unit testing possible.",
+            "Raised crash-free sessions from 82.6% to 98.7% by fixing Crashlytics issues every sprint on top of planned work.",
+            "Cut Android APK size about 10% by re-enabling R8 shrinking with fixed ProGuard rules; own iOS releases to TestFlight.",
+            "Designed client–server flows for Razorpay payments and role-based access control; built the Flutter side while the backend team implemented the APIs to spec.",
+            "Deliver user stories end to end with Claude Code (PRD, design doc, tests, code); rewrote the team's AI coding guidelines and built its PR-review skill."
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Mangoo Food Delivery",
+      "title": "Flutter Developer Intern",
+      "start": "2021-09",
+      "end": "2022-09",
+      "groups": [
+        {
+          "title": "Flutter apps",
+          "bullets": [
+            "Sole developer of 4 Flutter apps (customer, admin, restaurant, delivery) on Firebase; the customer app reached 10,000+ downloads on Google Play.",
+            "Cut menu search latency 60% across 50,000+ items by caching menus locally with SQFlite."
+          ]
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "SmartPass",
+      "summary": "QR check-in app and admin app built for campus-wide use at NIT Puducherry, agreed with the dean, never launched.",
+      "stack": ["Flutter", "Firebase Auth (phone OTP, Google sign-in)", "Realtime Database", "Crashlytics", "Provider"],
+      "links": [
+        { "label": "App repo", "url": "https://github.com/anurudh-puthalath/checkin_app" },
+        { "label": "Admin repo", "url": "https://github.com/anurudh-puthalath/checkin_admin" }
+      ]
+    }
+  ],
+  "skills": [
+    { "title": "Backend and cloud", "items": ["AWS (EC2, Lambda, IAM, Systems Manager)", "Terraform", "Docker", "Linux", "REST APIs", "WebSockets", "MySQL", "Bitbucket Pipelines (CI/CD)"] },
+    { "title": "Languages", "items": ["Python", "Dart", "Java", "SQL"] },
+    { "title": "Real-time communication", "items": ["WebRTC", "LiveKit", "SIP", "Kamailio", "Asterisk"] },
+    { "title": "Mobile", "items": ["Flutter", "Android (Gradle, R8/ProGuard)", "iOS (TestFlight)", "MVVM", "Provider", "Riverpod", "SQFlite", "Unit testing", "Firebase (FCM, Crashlytics, Cloud Functions)"] },
+    { "title": "Tools", "items": ["Git", "Claude Code", "Figma", "JIRA"] }
+  ],
+  "education": {
+    "school": "National Institute of Technology Puducherry",
+    "degree": "B.Tech",
+    "years": "2019 to 2023",
+    "notes": ["Smart India Hackathon 2022, national finalist"]
+  },
+  "meta": {
+    "title": "Anurudh Puthalath, Software Engineer",
+    "description": "Software engineer at Runo in Hyderabad: Python, AWS, Terraform and CI/CD, plus the Flutter app. Open to Bengaluru and the UAE."
+  }
+}
