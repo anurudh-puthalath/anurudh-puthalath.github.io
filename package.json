@@ -1,0 +1,21 @@
+{
+  "name": "anurudh-puthalath-site",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "astro build && vitest run"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource/geist": "^5.3.1",
+    "@fontsource/hedvig-letters-serif": "^5.3.2",
+    "astro": "^7.5.3",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
