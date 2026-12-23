@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anurudh-puthalath.github.io/sitemap.xml

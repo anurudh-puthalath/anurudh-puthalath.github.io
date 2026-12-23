@@ -82,3 +82,27 @@ describe("sections", () => {
     expect(html).toContain("Sheet 1 of 1");
   });
 });
+
+describe("link previews and search", () => {
+  const distFile = (f: string) => new URL(`../dist/${f}`, import.meta.url);
+
+  test("og:image is an absolute 1200x630 PNG", () => {
+    expect(html).toMatch(/<meta property="og:image" content="https:\/\/anurudh-puthalath\.github\.io\/og\.png"/);
+    expect(html).toMatch(/<meta name="twitter:card" content="summary_large_image"/);
+    const png = readFileSync(distFile("og.png"));
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  });
+
+  test("Person structured data names the profiles", () => {
+    const json = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1];
+    const person = JSON.parse(json ?? "{}");
+    expect(person["@type"]).toBe("Person");
+    expect(person.name).toBe(data.name);
+    expect(person.sameAs).toEqual([data.contact.linkedin, data.contact.github]);
+  });
+
+  test("robots.txt and sitemap.xml are built", () => {
+    expect(readFileSync(distFile("robots.txt"), "utf8")).toContain("Sitemap: https://anurudh-puthalath.github.io/sitemap.xml");
+    expect(readFileSync(distFile("sitemap.xml"), "utf8")).toContain("<loc>https://anurudh-puthalath.github.io/</loc>");
+  });
+});
