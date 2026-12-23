@@ -4,3 +4,56 @@
 /* Hallmark · pre-emit critique: pending M2 hero review */
 @import url("./tokens.css");
 @import url("./base.css");
+
+/* M1: plain, readable page on the tokens. The hero, guides and motion arrive in M2 to M4. */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 64px; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav__name { font-family: var(--font-display); font-size: var(--text-lg); text-decoration: none; }
+.nav__links { display: flex; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.nav__links a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; }
+.nav__links a:hover { text-decoration: underline; text-decoration-color: var(--color-focus); }
+@media (max-width: 40rem) { .nav__wide { display: none; } }
+
+.hero { padding-block: var(--space-3xl) var(--space-2xl); }
+.hero__name { max-width: none; font-size: clamp(3.5rem, 12vw, 10.5rem); line-height: 0.98; }
+.hero__role { margin-top: var(--space-md); color: var(--color-muted); font-weight: 500; }
+.hero__headline { margin-top: var(--space-xl); font-family: var(--font-display); font-size: var(--text-section); line-height: 1.05; letter-spacing: var(--tracking-display); max-width: 20ch; }
+.hero .lead { margin-top: var(--space-md); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+
+.btn { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-ink); border-radius: 2px; color: var(--color-ink); font-weight: 500; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-paper-2); }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent-ink); }
+.btn--primary:hover { background: color-mix(in oklab, var(--color-accent) 88%, var(--color-ink-deep)); }
+
+.section { padding-block: var(--space-2xl); }
+.section > h2, .band h2 { margin-bottom: var(--space-lg); }
+.set { border-top: var(--rule-hair) solid var(--color-ink); }
+.row { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.row__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-md); align-items: baseline; padding-block: var(--space-md); min-height: 48px; cursor: pointer; list-style: none; }
+.row__head::-webkit-details-marker { display: none; }
+.row__title { font-family: var(--font-display); font-size: var(--text-title); grid-column: 1; }
+.row__meta { color: var(--color-ink-2); grid-column: 1; }
+.row__date { color: var(--color-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; grid-column: 2; grid-row: 1; }
+.row__body { padding-bottom: var(--space-lg); max-width: 72ch; }
+.row__body > p { color: var(--color-ink-2); }
+.group { margin-top: var(--space-lg); }
+.group h3 { font-size: var(--text-lg); }
+.group ul, .skills ul, .edu__notes { margin: var(--space-xs) 0 0; padding-left: 1.1em; }
+.group li + li { margin-top: var(--space-xs); }
+
+.project h3 { font-size: var(--text-title); }
+.project p { margin-top: var(--space-xs); }
+.project__stack { color: var(--color-muted); font-size: var(--text-sm); }
+.project__links { display: flex; gap: var(--space-lg); }
+.project__links a { display: inline-flex; align-items: center; min-height: 48px; }
+
+.band { background: var(--color-paper-2); }
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--space-lg) var(--gap-columns); }
+.skills h3 { font-size: var(--text-lg); }
+
+.edu { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); align-items: baseline; }
+
+.titleblock { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin: var(--space-2xl) 0 var(--space-xl); border: var(--rule-hair) solid var(--color-ink); }
+.titleblock > div { padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-rule); }
+.titleblock dt { color: var(--color-muted); font-size: var(--text-sm); }
+.titleblock dd { margin: 0; overflow-wrap: anywhere; }

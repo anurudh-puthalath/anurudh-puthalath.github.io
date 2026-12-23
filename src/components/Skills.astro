@@ -1,0 +1,16 @@
+---
+import { profile } from "../content/profile";
+---
+<section class="section band" id="skills" aria-labelledby="skills-title">
+  <div class="container">
+    <h2 id="skills-title">Skills</h2>
+    <div class="skills">
+      {profile.skills.map((s) => (
+        <div class="skills__group">
+          <h3>{s.title}</h3>
+          <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

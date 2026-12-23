@@ -1,3 +1,22 @@
 ---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import WorkIndex from "../components/WorkIndex.astro";
+import Projects from "../components/Projects.astro";
+import Skills from "../components/Skills.astro";
+import Education from "../components/Education.astro";
+import TitleBlock from "../components/TitleBlock.astro";
+import { profile } from "../content/profile";
 ---
-<html lang="en"><head><meta charset="utf-8" /><title>Anurudh Puthalath</title></head><body><h1>Anurudh Puthalath</h1></body></html>
+<Base title={profile.meta.title} description={profile.meta.description}>
+  <Nav />
+  <main>
+    <Hero />
+    <WorkIndex />
+    <Projects />
+    <Skills />
+    <Education />
+  </main>
+  <TitleBlock />
+</Base>

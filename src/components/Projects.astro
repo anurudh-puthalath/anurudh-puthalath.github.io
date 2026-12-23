@@ -1,0 +1,14 @@
+---
+import { profile } from "../content/profile";
+---
+<section class="section container" id="projects" aria-labelledby="projects-title">
+  <h2 id="projects-title">Projects</h2>
+  {profile.projects.map((p) => (
+    <article class="project">
+      <h3>{p.name}</h3>
+      <p>{p.summary}</p>
+      <p class="project__stack">{p.stack.join(", ")}</p>
+      <p class="project__links">{p.links.map((l) => <a href={l.url}>{l.label}</a>)}</p>
+    </article>
+  ))}
+</section>

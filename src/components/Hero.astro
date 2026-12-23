@@ -1,0 +1,16 @@
+---
+import { profile } from "../content/profile";
+import { hasPublicFile } from "../lib/assets";
+const { name, role, hero, contact } = profile;
+const resume = hasPublicFile(contact.resume);
+---
+<section class="hero container" id="top" aria-labelledby="hero-name">
+  <h1 class="hero__name" id="hero-name">{name}</h1>
+  <p class="hero__role">{role}</p>
+  <p class="hero__headline">{hero.headline}</p>
+  <p class="lead">{hero.sentence}</p>
+  <p class="actions">
+    <a class="btn btn--primary" href={`mailto:${contact.email}`}>Email me</a>
+    {resume && <a class="btn" href={contact.resume} download>Resume</a>}
+  </p>
+</section>

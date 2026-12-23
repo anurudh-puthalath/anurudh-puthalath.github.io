@@ -1,0 +1,27 @@
+---
+import { profile } from "../content/profile";
+import { span } from "../lib/dates";
+---
+<section class="section container" id="work" aria-labelledby="work-title">
+  <h2 id="work-title">Work</h2>
+  <div class="set">
+    {profile.work.map((job) => (
+      <details class="row">
+        <summary class="row__head">
+          <span class="row__title">{job.company}</span>
+          <span class="row__meta">{job.title}{job.place && `, ${job.place}`}</span>
+          <span class="row__date">{span(job.start, job.end)}</span>
+        </summary>
+        <div class="row__body">
+          {job.summary && <p>{job.summary}</p>}
+          {job.groups.map((g) => (
+            <div class="group">
+              <h3>{g.title}</h3>
+              <ul>{g.bullets.map((b) => <li>{b}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </details>
+    ))}
+  </div>
+</section>

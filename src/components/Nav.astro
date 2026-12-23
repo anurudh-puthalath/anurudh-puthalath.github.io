@@ -1,0 +1,17 @@
+---
+import { profile } from "../content/profile";
+import { hasPublicFile } from "../lib/assets";
+const { name, contact } = profile;
+const resume = hasPublicFile(contact.resume);
+---
+<header class="nav container">
+  <a class="nav__name" href="#top">{name}</a>
+  <nav aria-label="Sections">
+    <ul class="nav__links">
+      <li class="nav__wide"><a href="#work">Work</a></li>
+      <li class="nav__wide"><a href="#projects">Projects</a></li>
+      {resume && <li><a href={contact.resume} download>Resume</a></li>}
+      <li><a href={`mailto:${contact.email}`}>Email</a></li>
+    </ul>
+  </nav>
+</header>

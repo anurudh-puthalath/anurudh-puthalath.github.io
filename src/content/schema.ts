@@ -1,7 +1,7 @@
 import { z } from "astro/zod";
 
 const text = z.string().trim().min(1);
-const url = z.string().url();
+const url = z.url();
 
 const job = z.object({
   company: text,
@@ -25,7 +25,7 @@ export const profileSchema = z.object({
   role: text,
   hero: z.object({ headline: text, sentence: text }),
   contact: z.object({
-    email: z.string().email(),
+    email: z.email(),
     linkedin: url,
     github: url,
     resume: text,
