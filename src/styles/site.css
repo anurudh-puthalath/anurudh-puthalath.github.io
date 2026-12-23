@@ -46,13 +46,14 @@
 @keyframes fade-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .wm__guide, .wm__readout { animation: none; } }
 @media (max-width: 40rem) {
-  .wm { row-gap: 0.34em; font-size: min(calc((100cqi - 3.5rem) / 4.1), calc(100cqi / 4.4)); }
+  .wm { row-gap: 0.34em; font-size: min(calc((100cqi - 3.5rem) / 4.1), calc(100cqi / 4.4), 5.5rem); }
   .wm__line { flex-basis: 100%; padding-right: 0; }
   .wm__line + .wm__line .wm__guides { display: none; }
   .wm__line:has(+ .wm__line) .wm__readout { display: block; }
   .r-full { display: none; }
   .r-short { display: inline; }
 }
+@media (max-width: 24rem) { .wm__line:has(+ .wm__line) .wm__readout--below { display: none; } }
 
 .hero__text { display: grid; justify-items: start; gap: var(--space-lg); margin-top: var(--space-lg); }
 .hero__claim { max-width: 30ch; font-family: var(--font-display); font-size: clamp(1.75rem, 1.6vw + 1rem, 2.5rem); line-height: 1.1; letter-spacing: var(--tracking-display); overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
@@ -135,5 +136,4 @@ main h2::after { content: ""; display: block; width: 3rem; margin-top: var(--spa
 .titleblock > div { padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-rule); }
 .titleblock dt { color: var(--color-muted); font-size: var(--text-sm); }
 .titleblock dd { margin: 0; overflow-wrap: anywhere; }
-.titleblock dd a { white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .row__body { animation: none; } }

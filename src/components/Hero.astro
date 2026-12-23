@@ -101,7 +101,8 @@ const guides = [
 
   wm?.addEventListener("pointermove", measure);
   wm?.addEventListener("pointerdown", measure);
-  wm?.addEventListener("pointerleave", rest);
+  // A phone fires pointerleave straight after a tap, so only a mouse leaving puts the measure back to rest.
+  wm?.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") rest(); });
   document.fonts.ready.then(rest);
   addEventListener("resize", rest);
 </script>

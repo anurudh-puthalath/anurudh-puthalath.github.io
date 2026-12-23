@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import { profileSchema } from "../src/content/schema";
+import { neverWords, notProminentWords } from "./guard";
 
 const raw = readFileSync(new URL("../src/content/profile.json", import.meta.url), "utf8");
 const data = JSON.parse(raw);
@@ -22,19 +23,29 @@ describe("profile content", () => {
     expect(raw).not.toMatch(/\+?\d[\d\s-]{8,}\d/);
   });
 
-  test("never says Civil or Mumbai", () => {
-    expect(raw).not.toMatch(/civil/i);
-    expect(raw).not.toMatch(/mumbai/i);
+  test("never names a blocked word", () => {
+    expect(neverWords(raw)).toEqual([]);
   });
 
-  test("keeps SIP, Kamailio and Asterisk out of headline, role and group titles", () => {
+  test("rejects a misspelt key instead of dropping it", () => {
+    const broken = structuredClone(data);
+    broken.work[0].sumary = broken.work[0].summary;
+    delete broken.work[0].summary;
+    expect(profileSchema.safeParse(broken).success).toBe(false);
+  });
+
+  test("keeps telephony terms out of every heading, title and summary", () => {
     const p = profileSchema.parse(data);
     const prominent = [
       p.role,
       p.hero.sentence,
-      ...p.work.flatMap((job) => [job.title, job.summary, ...job.groups.map((g) => g.title)]),
+      p.meta.title,
+      p.meta.description,
+      ...p.work.flatMap((job) => [job.title, job.summary ?? "", ...job.groups.map((g) => g.title)]),
+      ...p.projects.map((pr) => pr.name),
+      ...p.skills.map((s) => s.title),
     ].join(" | ");
-    expect(prominent).not.toMatch(/\b(SIP|Kamailio|Asterisk)\b/i);
+    expect(notProminentWords(prominent)).toEqual([]);
   });
 
   test("location is Hyderabad, open to Bengaluru and the UAE", () => {

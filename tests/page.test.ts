@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import data from "../src/content/profile.json";
+import { neverWords } from "./guard";
 
 const html = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
 
@@ -25,6 +26,10 @@ describe("built page", () => {
     const skills = data.skills.flatMap((s) => s.items);
     const plain = html.replace(/&amp;/g, "&").replace(/&#39;/g, "'");
     for (const t of [...bullets, ...skills]) expect(plain).toContain(t);
+  });
+
+  test("names no blocked word in the built page", () => {
+    expect(neverWords(html.replace(/<[^>]+>/g, " "))).toEqual([]);
   });
 
   test("has no phone number in the HTML", () => {
