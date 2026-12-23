@@ -4,6 +4,7 @@ import { span } from "../lib/dates";
 ---
 <section class="section container" id="work" aria-labelledby="work-title">
   <h2 id="work-title">Work since 2021</h2>
+  <div class="work">
   <div class="set">
     {profile.work.map((job) => (
       <details class="row">
@@ -27,4 +28,15 @@ import { span } from "../lib/dates";
       </details>
     ))}
   </div>
+  <figure class="figure">
+    <div class="figure__stage" data-hairline-slot="capacity"></div>
+    <figcaption class="figure__caption">
+      <span><span class="hint--fine">Point higher on the rack to add servers</span><span class="hint--touch">Tap higher on the rack to add servers</span></span>
+      <span class="figure__read">Servers <span data-hairline-read>at rest</span></span>
+    </figcaption>
+  </figure>
+  </div>
 </section>
+<script is:inline defer src="/figures/hairline-kernel.js"></script>
+<script is:inline defer src="/figures/embed.js"></script>
+<script is:inline type="module" src="/figures/capacity.js"></script>

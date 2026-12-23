@@ -4,18 +4,20 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the phone readouts sit tight beside Anurudh; kept them short and on line one only */
 /* Hallmark · hero-review: fix · 5 findings · 5 resolved (ascender added, descender dropped; resting measure and caption strip; phone guides labelled on line one; serif claim; action under the claim) */
 /* Hallmark · waive 44c · Banner hero ends near two-thirds of a 900px screen · the Work index of Runo and Mangoo starts above the fold, which is what recruiters come for */
-/* Hallmark · waive 77 · Work rows close to two lines each and the SmartPass sheet is 44rem wide · their Capacity and Gate line figures land beside them in M4 */
+/* Hallmark · waive 80 · one Hairline line figure, the Capacity rack beside Work, 33 shapes · the owner asked for Hairline; the rack answers the pointer and shows capacity scaling one server at a time */
+/* Hallmark · waive 77 · the SmartPass sheet is 44rem wide · its Gate line figure is the next one the owner asked for */
 /* Hallmark · dismissed 58 · the h1 renders two words, the name Anurudh Puthalath; the count read the template map expressions */
 @import url("./tokens.css");
 @import url("./base.css");
 
 /* M1: plain, readable page on the tokens. The hero, guides and motion arrive in M2 to M4. */
 .nav { position: relative; z-index: var(--z-raised); display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 64px; border-bottom: var(--rule-hair) solid var(--color-rule); }
-.nav__name { font-family: var(--font-display); font-size: var(--text-lg); text-decoration: none; }
+.nav__name { font-family: var(--font-display); font-size: var(--text-lg); text-decoration: none; white-space: nowrap; }
 .nav__links { display: flex; gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
 .nav__links a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; }
 .nav__links a:hover { text-decoration: underline; text-decoration-color: var(--color-focus); }
 @media (max-width: 40rem) { .nav__wide { display: none; } }
+@media (max-width: 24rem) { .nav__name { font-size: var(--text-md); } .nav__links { gap: var(--space-md); } }
 
 /* Proof ground: a dot grid under a fine grain, behind the nav and hero, fading out before Work. */
 .hero { position: relative; isolation: isolate; }
@@ -75,6 +77,11 @@
 .section { padding-block: var(--section-gap-s); }
 .section > h2, .band h2 { margin-bottom: var(--space-xl); }
 
+/* The page's one reveal: a short coral rule under each section heading draws along its length, once, as it enters.
+   Drawn by default; hidden first only when the script has marked the page and motion is allowed. */
+main h2::after { content: ""; display: block; width: 3rem; margin-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-accent); transform-origin: left center; transition: transform var(--dur-long) var(--ease-out); }
+.js-reveal main h2:not(.is-in)::after { transform: scaleX(0); }
+
 /* An index that opens: rows under an ink rule, the company at item size, the detail one tap away. */
 .set { border-top: var(--rule-hair) solid var(--color-ink); }
 .row { border-bottom: var(--rule-hair) solid var(--color-rule); }
@@ -99,6 +106,14 @@
 .group li::marker { color: var(--color-muted); }
 @keyframes body-in { from { opacity: 0; transform: translateY(8px); } }
 @media (max-width: 40rem) { .row__head { grid-template-columns: minmax(0, 1fr) 24px; } .row__date { grid-column: 1; grid-row: auto; } .row__mark { grid-column: 2; } }
+
+/* Hairline figures: the engine's classes, recoloured to the page. The bright stroke is coral-ink, the one highlight. */
+.work { display: grid; gap: var(--space-2xl) var(--gap-columns); }
+@media (min-width: 60rem) { .work { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; } .work .figure { position: sticky; top: var(--space-xl); } }
+.figure { margin: 0; --hairline-plate: var(--color-paper); --hairline-hi: var(--color-focus); --hairline-edge: var(--color-ink); --hairline-mid: color-mix(in oklab, var(--color-ink) 55%, transparent); --hairline-lo: color-mix(in oklab, var(--color-ink) 22%, transparent); --hairline-stroke: 1; }
+.figure__stage { aspect-ratio: 5 / 4; width: 100%; max-width: 30rem; margin-inline: auto; }
+.figure__caption { display: flex; justify-content: space-between; gap: var(--space-md); max-width: 30rem; margin: var(--space-xs) auto 0; padding-top: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); font-size: var(--text-xs); font-weight: 500; }
+.figure__read { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* A project on a printed sheet: paper lifted off the page, crop marks at its corners. */
 .sheet { position: relative; max-width: 44rem; padding: var(--space-xl); background: var(--color-paper-hi); border-radius: var(--radius-card); box-shadow: var(--shadow-sheet); }

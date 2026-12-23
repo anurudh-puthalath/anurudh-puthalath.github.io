@@ -30,6 +30,7 @@ const person = {
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#F3EADB" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
@@ -45,5 +46,14 @@ const person = {
   </head>
   <body>
     <slot />
+    <script>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("js-reveal");
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+        }, { rootMargin: "0px 0px -15% 0px" });
+        document.querySelectorAll("main h2").forEach((h) => io.observe(h));
+      }
+    </script>
   </body>
 </html>

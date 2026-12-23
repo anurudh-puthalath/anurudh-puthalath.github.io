@@ -78,6 +78,11 @@ describe("sections", () => {
     expect(css).toMatch(/\.row:not\(\[open\]\)\s*\.row__body\s*\{\s*display:\s*none/);
   });
 
+  test("heading rules start hidden only when the reveal script has run", () => {
+    expect(css).toMatch(/\.js-reveal [^{]*h2:not\(\.is-in\):after\{transform:scaleX\(0\)/);
+    expect(html).toContain("js-reveal");
+  });
+
   test("the title block ends with the sheet number", () => {
     expect(html).toContain("Sheet 1 of 1");
   });
@@ -109,4 +114,21 @@ describe("link previews and search", () => {
 
 test("Resume links point at the PDF in the nav, hero and title block", () => {
   expect(html.match(/href="\/resume\.pdf" download/g)?.length).toBe(3);
+});
+
+describe("capacity figure", () => {
+  const work = html.slice(html.indexOf('id="work"'), html.indexOf('id="projects"'));
+
+  test("Work carries the Capacity figure with a caption and its read-out", () => {
+    expect(work).toMatch(/<figure[^>]*class="figure"/);
+    expect(work).toMatch(/data-hairline-slot="capacity"/);
+    expect(work).toMatch(/<figcaption/);
+    expect(work).toMatch(/data-hairline-read/);
+  });
+
+  test("loads the engine, the mount shim and the figure, the figure as a module", () => {
+    expect(html).toMatch(/<script[^>]*src="\/figures\/hairline-kernel\.js"/);
+    expect(html).toMatch(/<script[^>]*src="\/figures\/embed\.js"/);
+    expect(html).toMatch(/<script type="module" src="\/figures\/capacity\.js"/);
+  });
 });
