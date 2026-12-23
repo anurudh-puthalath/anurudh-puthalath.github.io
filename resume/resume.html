@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anurudh Manosh Puthalath, Resume</title>
+<!-- Type sizes match the original: body 10pt, section heads 11pt, employers 13pt, name 17pt.
+     Site version of the resume: same content as the original, minus the phone number and with SIP out of the headline.
+     Rebuild: node scripts/make-resume.mjs -->
+<style>
+  @page { size: Letter; margin: 0.45in 0.6in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #000; font: 10pt/1.28 "Liberation Serif", "Times New Roman", serif; }
+  a { color: #1155cc; }
+  h1 { margin: 0; text-align: center; font-size: 17pt; letter-spacing: 0.01em; }
+  .headline { margin: 2pt 0 0; text-align: center; color: #1f5fbf; font-weight: bold; font-size: 11pt; }
+  .contact { margin: 4pt 0 0; text-align: center; color: #333; }
+  h2 { margin: 9pt 0 4pt; padding-bottom: 1.5pt; border-bottom: 1pt solid #000; font-size: 11pt; }
+  h3 { margin: 6pt 0 1pt; font-size: 13pt; }
+  h4 { margin: 5pt 0 1pt; font-size: 10pt; }
+  p { margin: 2pt 0; }
+  ul { margin: 2pt 0 2pt 0; padding-left: 0.42in; }
+  li { margin: 0.6pt 0; }
+</style>
+</head>
+<body>
+  <h1>ANURUDH MANOSH PUTHALATH</h1>
+  <p class="headline">SOFTWARE ENGINEER | Flutter, Python, AWS, Terraform</p>
+  <p class="contact"><a href="mailto:anurudhmanosh123@gmail.com">anurudhmanosh123@gmail.com</a> | <a href="http://linkedin.com/in/anurudh-puthalath">linkedin.com/in/anurudh-puthalath</a> | <a href="http://github.com/anurudh-puthalath">github.com/anurudh-puthalath</a></p>
+
+  <h2>SUMMARY</h2>
+  <p>Software Engineer with 3+ years at Runo, a B2B call-tracking CRM used by 10,000+ businesses. Ship Flutter features end to end and solely own Runo's self-hosted calling platform on AWS (Kamailio, Asterisk, Terraform, Python).</p>
+
+  <h2>SKILLS</h2>
+  <ul>
+    <li><b>Languages:</b> Dart, Python, Java, SQL</li>
+    <li><b>Mobile:</b> Flutter, Android (Gradle, R8/ProGuard), iOS (TestFlight), MVVM, Provider, Riverpod, SQFlite, Unit Testing, Firebase (FCM, Crashlytics, Cloud Functions)</li>
+    <li><b>Backend and Cloud:</b> AWS (EC2, Lambda, IAM, Systems Manager), Terraform, Docker, Linux, REST APIs, WebSockets, MySQL</li>
+    <li><b>Real-time Communication:</b> Asterisk, Kamailio, SIP, WebRTC, LiveKit</li>
+    <li><b>Tools:</b> Git, Bitbucket Pipelines (CI/CD), Claude Code, Figma, JIRA</li>
+  </ul>
+
+  <h2>WORK EXPERIENCE</h2>
+  <h3>Rutakshi Technologies Pvt. Ltd. (Runo) | Software Development Engineer (SDE-1)</h3>
+  <p>Hyderabad | Aug 2023 – Present</p>
+  <p>B2B call-tracking CRM: 10,000+ businesses, 50K+ downloads, 4.8 rating on <a href="https://play.google.com/store/apps/details?id=in.runo.call_crm">Google Play</a> | <a href="https://apps.apple.com/in/app/runo-crm-for-calling-process/id1528004506">App Store</a></p>
+  <h4>Calling platform and voice AI</h4>
+  <ul>
+    <li>Sole engineer on Runo's self-hosted calling platform (Kamailio, Asterisk, Docker on AWS EC2, Flutter WebRTC client), which replaced a paid vendor; ~300 calls/day across 10 companies.</li>
+    <li>Wrote the Terraform and Bitbucket Pipelines for the stack; capacity scales by changing one pipeline variable, and deploys run over AWS SSM instead of SSH.</li>
+    <li>Automated Elastic IP rotation as a one-click pipeline job after tracing outbound call failures to carrier IP blocking.</li>
+    <li>Built a Python WebSocket bridge from Airtel calls into LiveKit for an AI voice agent; one client made 50% more calls.</li>
+    <li>Wrote provisioning REST APIs in Python on AWS Lambda for companies, users and telephony providers.</li>
+    <li>Built Airtel IQ two-leg click-to-call with carrier-side recording: 100% recording coverage, used by Runo's largest client (500+ licenses).</li>
+  </ul>
+  <h4>Flutter app</h4>
+  <ul>
+    <li>Introduced the app's first architecture (folder structure, MVVM, Provider) and lint rules, which made unit testing possible.</li>
+    <li>Deliver user stories end to end with Claude Code (PRD, design doc, tests, code); rewrote the team's AI coding guidelines and built its PR-review skill.</li>
+    <li>Raised crash-free sessions from 82.6% to 98.7% by fixing Crashlytics issues every sprint on top of planned work.</li>
+    <li>Cut Android APK size ~10% by re-enabling R8 shrinking with fixed ProGuard rules; own iOS releases to TestFlight.</li>
+    <li>Designed client–server flows for Razorpay payments and role-based access control; built the Flutter side while backend implemented the APIs to spec.</li>
+  </ul>
+
+  <h3>Mangoo Food Delivery | Flutter Developer Intern</h3>
+  <p>Sep 2021 – Sep 2022</p>
+  <ul>
+    <li>Sole developer of 4 Flutter apps (customer, admin, restaurant, delivery) on Firebase; customer app reached 10,000+ downloads on <a href="https://play.google.com/store/apps/details?id=in.mangoo.mangooonlinefooddelivery&amp;hl=en_IN">Google Play</a>.</li>
+    <li>Cut menu search latency 60% across 50,000+ items by caching menus locally with SQFlite.</li>
+  </ul>
+
+  <h2>EDUCATION</h2>
+  <p><b>National Institute of Technology Puducherry</b> | B.Tech | 2019 – 2023 | CGPA 7.78/10</p>
+</body>
+</html>

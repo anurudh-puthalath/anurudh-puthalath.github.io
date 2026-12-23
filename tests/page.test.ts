@@ -106,3 +106,7 @@ describe("link previews and search", () => {
     expect(readFileSync(distFile("sitemap.xml"), "utf8")).toContain("<loc>https://anurudh-puthalath.github.io/</loc>");
   });
 });
+
+test("Resume links point at the PDF in the nav, hero and title block", () => {
+  expect(html.match(/href="\/resume\.pdf" download/g)?.length).toBe(3);
+});
