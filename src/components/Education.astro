@@ -1,9 +1,0 @@
----
-import { profile } from "../content/profile";
-const { school, degree, years, notes } = profile.education;
----
-<section class="section container" id="education" aria-labelledby="education-title">
-  <h2 id="education-title">Education</h2>
-  <p class="edu"><span class="row__title">{school}</span> <span class="row__meta">{degree}</span> <span class="row__date">{years}</span></p>
-  {notes.length > 0 && <ul class="edu__notes">{notes.map((n) => <li>{n}</li>)}</ul>}
-</section>

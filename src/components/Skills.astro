@@ -1,16 +1,22 @@
 ---
 import { profile } from "../content/profile";
+const { school, degree, years, notes } = profile.education;
 ---
 <section class="section band" id="skills" aria-labelledby="skills-title">
   <div class="container">
-    <h2 id="skills-title">Skills</h2>
+    <h2 id="skills-title">Skills and education</h2>
     <div class="skills">
       {profile.skills.map((s) => (
         <div class="skills__group">
           <h3>{s.title}</h3>
-          <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+          <p>{s.items.join(", ")}</p>
         </div>
       ))}
+      <div class="skills__group" id="education">
+        <h3>Education</h3>
+        <p>{school}, {degree}, {years}.</p>
+        {notes.map((n) => <p>{n}.</p>)}
+      </div>
     </div>
   </div>
 </section>

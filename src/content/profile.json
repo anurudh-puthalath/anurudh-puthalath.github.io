@@ -9,7 +9,13 @@
     "linkedin": "https://www.linkedin.com/in/anurudh-puthalath",
     "github": "https://github.com/anurudh-puthalath",
     "resume": "/resume.pdf",
-    "location": { "base": "Hyderabad", "openTo": ["Bengaluru", "the UAE"] }
+    "location": {
+      "base": "Hyderabad",
+      "openTo": [
+        "Bengaluru",
+        "the UAE"
+      ]
+    }
   },
   "work": [
     {
@@ -63,25 +69,87 @@
     {
       "name": "SmartPass",
       "summary": "QR check-in app and admin app built for campus-wide use at NIT Puducherry, agreed with the dean, never launched.",
-      "stack": ["Flutter", "Firebase Auth (phone OTP, Google sign-in)", "Realtime Database", "Crashlytics", "Provider"],
+      "stack": [
+        "Flutter",
+        "Firebase Auth (phone OTP, Google sign-in)",
+        "Realtime Database",
+        "Crashlytics",
+        "Provider"
+      ],
       "links": [
-        { "label": "App repo", "url": "https://github.com/anurudh-puthalath/checkin_app" },
-        { "label": "Admin repo", "url": "https://github.com/anurudh-puthalath/checkin_admin" }
+        {
+          "label": "App repo",
+          "url": "https://github.com/anurudh-puthalath/checkin_app"
+        },
+        {
+          "label": "Admin repo",
+          "url": "https://github.com/anurudh-puthalath/checkin_admin"
+        }
       ]
     }
   ],
   "skills": [
-    { "title": "Backend and cloud", "items": ["AWS (EC2, Lambda, IAM, Systems Manager)", "Terraform", "Docker", "Linux", "REST APIs", "WebSockets", "MySQL", "Bitbucket Pipelines (CI/CD)"] },
-    { "title": "Languages", "items": ["Python", "Dart", "Java", "SQL"] },
-    { "title": "Real-time communication", "items": ["WebRTC", "LiveKit", "SIP", "Kamailio", "Asterisk"] },
-    { "title": "Mobile", "items": ["Flutter", "Android (Gradle, R8/ProGuard)", "iOS (TestFlight)", "MVVM", "Provider", "Riverpod", "SQFlite", "Unit testing", "Firebase (FCM, Crashlytics, Cloud Functions)"] },
-    { "title": "Tools", "items": ["Git", "Claude Code", "Figma", "JIRA"] }
+    {
+      "title": "Backend and cloud",
+      "items": [
+        "AWS (EC2, Lambda, IAM, SSM)",
+        "Terraform",
+        "Docker",
+        "Linux",
+        "REST APIs",
+        "WebSockets",
+        "MySQL",
+        "CI/CD pipelines"
+      ]
+    },
+    {
+      "title": "Languages",
+      "items": [
+        "Python",
+        "Dart",
+        "Java",
+        "SQL"
+      ]
+    },
+    {
+      "title": "Real-time communication",
+      "items": [
+        "WebRTC",
+        "LiveKit",
+        "SIP",
+        "Kamailio",
+        "Asterisk"
+      ]
+    },
+    {
+      "title": "Mobile",
+      "items": [
+        "Flutter",
+        "Android",
+        "iOS",
+        "MVVM",
+        "Riverpod",
+        "Firebase",
+        "Unit testing"
+      ]
+    },
+    {
+      "title": "Tools",
+      "items": [
+        "Git",
+        "Claude Code",
+        "Figma",
+        "JIRA"
+      ]
+    }
   ],
   "education": {
     "school": "National Institute of Technology Puducherry",
     "degree": "B.Tech",
     "years": "2019 to 2023",
-    "notes": ["Smart India Hackathon 2022, national finalist"]
+    "notes": [
+      "Smart India Hackathon 2022, national finalist"
+    ]
   },
   "meta": {
     "title": "Anurudh Puthalath, Software Engineer",

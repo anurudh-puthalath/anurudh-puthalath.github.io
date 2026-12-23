@@ -18,5 +18,6 @@ const handle = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "");
     <div><dt>GitHub</dt><dd><a href={contact.github}>{handle(contact.github)}</a></dd></div>
     {resume && <div><dt>Resume</dt><dd><a href={contact.resume} download>PDF</a></dd></div>}
     <div><dt>Updated</dt><dd><time datetime={updated}>{updated}</time></dd></div>
+    <div><dt>Sheet</dt><dd>Sheet 1 of 1</dd></div>
   </dl>
 </footer>

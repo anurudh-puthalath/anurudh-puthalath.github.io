@@ -124,8 +124,26 @@ Follows Hallmark Steps 4 to 7 with the Picks block in the spec.
 - Task 6: Nav and hero. The name set in Hedvig with guides at the font's real ascender, cap height, x-height and baseline, read from the woff2 file's metrics, never guessed. Headline and sentence from `profile.hero`. Actions: Email me (primary, coral fill, ink-deep label), Resume.
 - Task 7: Hero checks. `sloplint --render --stage hero` at 320, 360, 390, 1280 and 1920 widths; Hallmark hero review in fresh context; deploy; user approves on a phone (gate).
 
-## M3 to M5 (outline, detailed after the hero gate)
+## M3: Sections, search and resume (detailed 23 Dec, after the hero gate)
 
-- M3: Work rows styled as an index that opens, Projects, Skills band, Education, title-block footer; Open Graph image, Person structured data, sitemap and robots file; site version of the resume PDF (no phone, no SIP in headline); README drafts for `checkin_app` and `checkin_admin` for the user's approval.
+### Task 8: Sections as an index that opens
+- Test: closed rows keep their detail out of layout (built CSS has `.row:not([open]) .row__body{display:none}`); page tests stay green.
+- Work rows: Hedvig company at item size, role and place, dates right, a drawn plus that turns 45 degrees on open; the open body shows the summary and the groups in two columns from 60rem.
+- Projects: SmartPass on a crop-marked sheet. Skills: paper-2 band, groups as comma lists in a grid. Education as one row. Title block adds "Sheet 1 of 1".
+- Verify: `sloplint --render` on the full page, 0 FAIL; screenshots at 375 and 1440.
+
+### Task 9: Link previews and search
+- Tests: og:image is an absolute PNG URL; Person structured data names the profiles; robots.txt and sitemap.xml are built.
+- OG image rendered once from an HTML card in the site's fonts and tokens with the workspace's Chrome, saved as `public/og.png`. Robots allows crawling; the page keeps noindex until launch.
+
+### Task 10: Site version of the resume
+- Test: resume.pdf has no phone number and no SIP in its headline (pdftotext).
+- The uploaded resume's content, unchanged except: phone removed, headline drops "SIP". Built from HTML with Chrome's print to PDF into `public/resume.pdf`; the Resume buttons then appear by themselves.
+
+### Task 11: SmartPass READMEs (draft only)
+- Drafts for `checkin_app` and `checkin_admin` in `docs/readmes/`; pushed to those repos only after the owner approves.
+
+## M4 to M5 (outline)
+
 - M4: Guide draw-ins, letter measuring, two Hairline figures (user picks concepts).
 - M5: Hallmark sweep, Unslop pass, accessibility checks, Lighthouse mobile on the live URL, user's phone test, launch gate (remove noindex).

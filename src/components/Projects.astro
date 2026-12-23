@@ -1,11 +1,11 @@
 ---
 import { profile } from "../content/profile";
+// One project for now: its name is the section's heading, so the section needs no label above it.
 ---
 <section class="section container" id="projects" aria-labelledby="projects-title">
-  <h2 id="projects-title">Projects</h2>
-  {profile.projects.map((p) => (
-    <article class="project">
-      <h3>{p.name}</h3>
+  {profile.projects.map((p, i) => (
+    <article class="project sheet crop">
+      <h2 id={i === 0 ? "projects-title" : undefined}>{p.name}</h2>
       <p>{p.summary}</p>
       <p class="project__stack">{p.stack.join(", ")}</p>
       <p class="project__links">{p.links.map((l) => <a href={l.url}>{l.label}</a>)}</p>

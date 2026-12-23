@@ -68,3 +68,17 @@ describe("hero", () => {
     expect(hero).toMatch(/class="btn btn--primary[^"]*" href="mailto:/);
   });
 });
+
+describe("sections", () => {
+  const { readdirSync } = require("node:fs") as typeof import("node:fs");
+  const dir = new URL("../dist/_astro/", import.meta.url);
+  const css = readdirSync(dir).filter((f) => f.endsWith(".css")).map((f) => readFileSync(new URL(f, dir), "utf8")).join("\n");
+
+  test("closed rows keep their detail out of layout", () => {
+    expect(css).toMatch(/\.row:not\(\[open\]\)\s*\.row__body\s*\{\s*display:\s*none/);
+  });
+
+  test("the title block ends with the sheet number", () => {
+    expect(html).toContain("Sheet 1 of 1");
+  });
+});
