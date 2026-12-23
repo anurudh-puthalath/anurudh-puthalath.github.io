@@ -1,0 +1,13 @@
+---
+// A Hairline line figure, mounted by public/figures/embed.js into its slot. The caption carries the hint and the read-out.
+interface Props { name: string; fine: string; touch: string; label: string }
+const { name, fine, touch, label } = Astro.props;
+---
+<figure class="figure">
+  <div class="figure__stage" data-hairline-slot={name}></div>
+  <figcaption class="figure__caption">
+    <span><span class="hint--fine">{fine}</span><span class="hint--touch">{touch}</span></span>
+    <span class="figure__read">{label} <span data-hairline-read>at rest</span></span>
+  </figcaption>
+</figure>
+<script is:inline type="module" src={`/figures/${name}.js`}></script>

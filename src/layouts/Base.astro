@@ -42,6 +42,9 @@ const person = {
     <meta property="og:image:alt" content={`${profile.name}, ${profile.role}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href="/sitemap.xml" />
+    <!-- The line-figure engine first: deferred scripts and the figures' module scripts run in document order. -->
+    <script is:inline defer src="/figures/hairline-kernel.js"></script>
+    <script is:inline defer src="/figures/embed.js"></script>
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>

@@ -4,8 +4,7 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the phone readouts sit tight beside Anurudh; kept them short and on line one only */
 /* Hallmark · hero-review: fix · 5 findings · 5 resolved (ascender added, descender dropped; resting measure and caption strip; phone guides labelled on line one; serif claim; action under the claim) */
 /* Hallmark · waive 44c · Banner hero ends near two-thirds of a 900px screen · the Work index of Runo and Mangoo starts above the fold, which is what recruiters come for */
-/* Hallmark · waive 80 · one Hairline line figure, the Capacity rack beside Work, 33 shapes · the owner asked for Hairline; the rack answers the pointer and shows capacity scaling one server at a time */
-/* Hallmark · waive 77 · the SmartPass sheet is 44rem wide · its Gate line figure is the next one the owner asked for */
+/* Hallmark · waive 80 · two Hairline line figures, the Capacity rack beside Work and the SmartPass gate · the owner asked for Hairline; each answers the pointer and shows what its work does */
 /* Hallmark · dismissed 58 · the h1 renders two words, the name Anurudh Puthalath; the count read the template map expressions */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -109,7 +108,8 @@ main h2::after { content: ""; display: block; width: 3rem; margin-top: var(--spa
 
 /* Hairline figures: the engine's classes, recoloured to the page. The bright stroke is coral-ink, the one highlight. */
 .work { display: grid; gap: var(--space-2xl) var(--gap-columns); }
-@media (min-width: 60rem) { .work { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; } .work .figure { position: sticky; top: var(--space-xl); } }
+.projects { display: grid; gap: var(--space-2xl) var(--gap-columns); }
+@media (min-width: 60rem) { .work, .projects { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; } .work .figure { position: sticky; top: var(--space-xl); } .projects { align-items: center; } }
 .figure { margin: 0; --hairline-plate: var(--color-paper); --hairline-hi: var(--color-focus); --hairline-edge: var(--color-ink); --hairline-mid: color-mix(in oklab, var(--color-ink) 55%, transparent); --hairline-lo: color-mix(in oklab, var(--color-ink) 22%, transparent); --hairline-stroke: 1; }
 .figure__stage { aspect-ratio: 5 / 4; width: 100%; max-width: 30rem; margin-inline: auto; }
 .figure__caption { display: flex; justify-content: space-between; gap: var(--space-md); max-width: 30rem; margin: var(--space-xs) auto 0; padding-top: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); font-size: var(--text-xs); font-weight: 500; }

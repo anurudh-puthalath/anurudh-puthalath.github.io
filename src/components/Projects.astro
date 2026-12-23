@@ -1,8 +1,10 @@
 ---
 import { profile } from "../content/profile";
+import Figure from "./Figure.astro";
 // One project for now: its name is the section's heading, so the section needs no label above it.
 ---
 <section class="section container" id="projects" aria-labelledby="projects-title">
+  <div class="projects">
   {profile.projects.map((p, i) => (
     <article class="project sheet crop">
       <h2 id={i === 0 ? "projects-title" : undefined}>{p.name}</h2>
@@ -11,4 +13,6 @@ import { profile } from "../content/profile";
       <p class="project__links">{p.links.map((l) => <a href={l.url}>{l.label}</a>)}</p>
     </article>
   ))}
+  <Figure name="gate" fine="Point near the lane to open the gate" touch="Tap near the lane to open the gate" label="Arm" />
+  </div>
 </section>

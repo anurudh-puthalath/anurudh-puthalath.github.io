@@ -132,3 +132,14 @@ describe("capacity figure", () => {
     expect(html).toMatch(/<script type="module" src="\/figures\/capacity\.js"/);
   });
 });
+
+describe("gate figure", () => {
+  const projects = html.slice(html.indexOf('id="projects"'), html.indexOf('id="skills"'));
+
+  test("SmartPass carries the Gate figure with a caption and its read-out", () => {
+    expect(projects).toMatch(/data-hairline-slot="gate"/);
+    expect(projects).toMatch(/<figcaption/);
+    expect(projects).toMatch(/data-hairline-read/);
+    expect(html).toMatch(/<script type="module" src="\/figures\/gate\.js"/);
+  });
+});
