@@ -74,5 +74,46 @@ describe.skipIf(!CHROME)("on a phone", () => {
     const r = await page.evaluate(() => ({ action: document.querySelector(".hero .actions")!.getBoundingClientRect().bottom, fig: document.querySelector(".hero .figure")!.getBoundingClientRect().top }));
     expect(r.fig).toBeGreaterThan(r.action);
   }, 30_000);
+
+  const frameXs = (page: import("puppeteer-core").Page) =>
+    page.$$eval('[data-hairline-slot="pipeline"] ellipse', (els) => els.filter((e) => Number(e.getAttribute("rx")) > 0).map((e) => e.getAttribute("cx")).join(","));
+
+  test("the pipeline streams on its own while it is on screen", async () => {
+    const page = await open(1280, 800);
+    const a = await frameXs(page);
+    await new Promise((r) => setTimeout(r, 400));
+    expect(await frameXs(page)).not.toBe(a);
+  }, 30_000);
+
+  test("under reduced motion the pipeline stands still", async () => {
+    const page = await browser.newPage();
+    await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+    await page.setViewport({ width: 1280, height: 800 });
+    await page.goto(base, { waitUntil: "networkidle0" });
+    await new Promise((r) => setTimeout(r, 300));
+    const a = await frameXs(page);
+    await new Promise((r) => setTimeout(r, 400));
+    expect(await frameXs(page)).toBe(a);
+  }, 30_000);
+
+  test("scrolling past the pipeline carries the call to the agent, with no hand on it", async () => {
+    const page = await open(390, 844, true);
+    const read = () => page.$eval('.hero [data-hairline-read]', (e) => e.textContent);
+    expect(await read()).not.toBe("AI agent");
+    await page.evaluate(() => { const r = document.querySelector(".hero .figure__stage")!.getBoundingClientRect(); scrollTo(0, scrollY + r.top + r.height / 2 - innerHeight * 0.15); });
+    await new Promise((r) => setTimeout(r, 400));
+    expect(await read()).toBe("AI agent");
+  }, 30_000);
+
+  test("scrolling through Work adds servers to the rack", async () => {
+    const page = await open(390, 844, true);
+    const read = () => page.$eval('#work [data-hairline-read]', (e) => e.textContent);
+    await page.evaluate(() => { const r = document.querySelector("#work .figure__stage")!.getBoundingClientRect(); scrollTo(0, scrollY + r.top + r.height / 2 - innerHeight * 0.8); });
+    await new Promise((r) => setTimeout(r, 400));
+    const low = Number(await read());
+    await page.evaluate(() => scrollBy(0, innerHeight * 0.6));
+    await new Promise((r) => setTimeout(r, 400));
+    expect(Number(await read())).toBeGreaterThan(low);
+  }, 30_000);
 });
 
