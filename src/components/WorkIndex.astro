@@ -1,36 +1,47 @@
 ---
+// Every job in full, newest first. The current job's first piece of work sits beside the Capacity figure;
+// its other pieces follow in a row. Earlier jobs sit side by side below.
 import { profile } from "../content/profile";
 import { span } from "../lib/dates";
 import Figure from "./Figure.astro";
+import Piece from "./Piece.astro";
 import TokenCount from "./TokenCount.astro";
+
+const [now, ...before] = profile.work;
+const [lead, ...rest] = now.groups;
+// the longest of the other pieces takes the wide column; the short ones stack beside it, so no panel stands half empty
+const big = [...rest].sort((a, b) => b.bullets.length - a.bullets.length)[0];
+const small = rest.filter((g) => g !== big);
 ---
 <section class="section container" id="work" aria-labelledby="work-title">
   <h2 id="work-title">Work since 2021<TokenCount text="Work since 2021" /></h2>
-  <div class="work">
-  <div class="set">
-    {profile.work.map((job) => (
-      <details class="row">
-        <summary class="row__head">
-          <span class="row__title">{job.company}</span>
-          <span class="row__meta">{job.title}{job.place && `, ${job.place}`}</span>
-          <span class="row__date">{span(job.start, job.end)}</span>
-          <span class="row__mark" aria-hidden="true"></span>
-        </summary>
-        <div class="row__body">
-          {job.summary && <p>{job.summary}</p>}
-          <div class="groups">
-            {job.groups.map((g) => (
-              <div class="group">
-                <h3>{g.title}</h3>
-                <ul>{g.bullets.map((b) => <li>{b}</li>)}</ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </details>
+
+    <article class="job job--now">
+      <header class="job__head">
+        <h3 class="job__company">{now.company}</h3>
+        <p class="job__role">{now.title}{now.place && `, ${now.place}`}<span class="job__date">{span(now.start, now.end)}</span></p>
+        {now.summary && <p class="job__summary">{now.summary}</p>}
+      </header>
+      <div class="job__lead">
+        <Piece g={lead} />
+        <Figure name="capacity" fine="Point higher to add servers" touch="Tap higher to add servers" label="Servers" scroll="200,240 200,105" />
+      </div>
+      <div class="pieces">
+        <Piece g={big} />
+        <div class="pieces__side">{small.map((g) => <Piece g={g} />)}</div>
+      </div>
+    </article>
+
+  <div class="before">
+    {before.map((job) => (
+      <article class="job">
+        <header class="job__head">
+          <h3 class="job__company">{job.company}</h3>
+          <p class="job__role">{job.title}{job.place && `, ${job.place}`}<span class="job__date">{span(job.start, job.end)}</span></p>
+          {job.summary && <p class="job__summary">{job.summary}</p>}
+        </header>
+        {job.groups.map((g) => <Piece g={g} plain />)}
+      </article>
     ))}
   </div>
-  <Figure name="capacity" fine="Point higher to add servers" touch="Tap higher to add servers" label="Servers" scroll="200,240 200,105" />
-  </div>
 </section>
-

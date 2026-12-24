@@ -4,6 +4,24 @@
   "hero": {
     "sentence": "Software engineer at Runo, where my platform replaced a paid vendor"
   },
+  "stats": [
+    {
+      "value": "3+",
+      "label": "years at Runo, on its app and its platform"
+    },
+    {
+      "value": "10",
+      "label": "companies on the calling platform I run, about 300 calls a day"
+    },
+    {
+      "value": "+50%",
+      "label": "calls for a client using the AI voice agent I connected"
+    },
+    {
+      "value": "98.7%",
+      "label": "crash-free sessions in the Runo app, up from 82.6%"
+    }
+  ],
   "contact": {
     "email": "anurudhmanosh123@gmail.com",
     "linkedin": "https://www.linkedin.com/in/anurudh-puthalath",
@@ -28,38 +46,96 @@
       "groups": [
         {
           "title": "Platform and infrastructure",
+          "summary": "Runo's self-hosted calling platform, which replaced a paid vendor",
           "bullets": [
+            "Sole engineer on Runo's self-hosted calling platform (Docker on AWS EC2, with a Flutter WebRTC client), which replaced a paid vendor; about 300 calls a day across 10 companies.",
             "Wrote the Terraform and Bitbucket Pipelines for the stack; capacity scales by changing one pipeline variable, and deploys run over AWS SSM instead of SSH.",
             "Automated Elastic IP rotation as a one-click pipeline job after tracing outbound call failures to carrier IP blocking.",
-            "Wrote provisioning REST APIs in Python on AWS Lambda for companies, users and telephony providers.",
-            "Built a Python WebSocket bridge from Airtel calls into LiveKit for an AI voice agent; one client made 50% more calls.",
-            "Sole engineer on Runo's self-hosted calling platform (Docker on AWS EC2, with a Flutter WebRTC client), which replaced a paid vendor; about 300 calls a day across 10 companies.",
+            "Wrote provisioning REST APIs in Python on AWS Lambda for companies, users and telephony providers."
+          ],
+          "stack": [
+            "AWS (EC2, Lambda, SSM)",
+            "Terraform",
+            "Docker",
+            "Python",
+            "Bitbucket Pipelines"
+          ]
+        },
+        {
+          "title": "AI voice agent",
+          "summary": "Live phone calls handed to an AI agent that talks to the caller",
+          "bullets": [
+            "Built a Python WebSocket bridge from Airtel calls into LiveKit for an AI voice agent; one client made 50% more calls."
+          ],
+          "stack": [
+            "Python",
+            "WebSockets",
+            "LiveKit"
+          ]
+        },
+        {
+          "title": "Click-to-call with Airtel IQ",
+          "summary": "Two-leg calling for Runo's largest client",
+          "bullets": [
             "Built Airtel IQ two-leg click-to-call with carrier-side recording: 100% recording coverage, used by Runo's largest client (500+ licenses)."
           ]
         },
         {
           "title": "Flutter app",
+          "summary": "Runo's app on Android and iOS, 50K+ downloads",
           "bullets": [
             "Introduced the app's first architecture (folder structure, MVVM, Provider) and lint rules, which made unit testing possible.",
             "Raised crash-free sessions from 82.6% to 98.7% by fixing Crashlytics issues every sprint on top of planned work.",
             "Cut Android APK size about 10% by re-enabling R8 shrinking with fixed ProGuard rules; own iOS releases to TestFlight.",
             "Designed client–server flows for Razorpay payments and role-based access control; built the Flutter side while the backend team implemented the APIs to spec.",
             "Deliver user stories end to end with Claude Code (PRD, design doc, tests, code); rewrote the team's AI coding guidelines and built its PR-review skill."
+          ],
+          "stack": [
+            "Flutter",
+            "Dart",
+            "Provider",
+            "Firebase Crashlytics",
+            "Razorpay",
+            "Claude Code"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "PeerCT",
+      "title": "Flutter Developer",
+      "start": "2022-10",
+      "end": "2023-04",
+      "summary": "Student startup building a club and event app for colleges",
+      "groups": [
+        {
+          "title": "Club and event app",
+          "bullets": [
+            "Built the Flutter app where a college registers, creates its clubs, lists upcoming events and sells tickets.",
+            "My first team project: worked with a separate backend team and design team."
+          ],
+          "stack": [
+            "Flutter"
           ]
         }
       ]
     },
     {
       "company": "Mangoo Food Delivery",
-      "title": "Flutter Developer Intern",
+      "title": "Freelance Flutter Developer",
       "start": "2021-09",
       "end": "2022-09",
       "groups": [
         {
-          "title": "Flutter apps",
+          "title": "Four Flutter apps",
           "bullets": [
             "Sole developer of 4 Flutter apps (customer, admin, restaurant, delivery) on Firebase; the customer app reached 10,000+ downloads on Google Play.",
             "Cut menu search latency 60% across 50,000+ items by caching menus locally with SQFlite."
+          ],
+          "stack": [
+            "Flutter",
+            "Firebase",
+            "SQFlite"
           ]
         }
       ]
@@ -146,7 +222,7 @@
     "degree": "B.Tech",
     "years": "2019 to 2023",
     "notes": [
-      "Smart India Hackathon 2022, national finalist"
+      "Smart India Hackathon 2022, national finalist with team Droids; I built the drone app's UI"
     ]
   },
   "meta": {

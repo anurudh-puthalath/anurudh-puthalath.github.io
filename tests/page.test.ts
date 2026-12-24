@@ -23,8 +23,30 @@ describe("built page", () => {
     expect(html).toContain(`mailto:${data.contact.email}`);
   });
 
-  test("renders one details row per job", () => {
-    expect(html.match(/<details/g)?.length).toBe(data.work.length);
+  test("shows every job in full, with nothing behind a click", () => {
+    expect(html).not.toMatch(/<details/);
+    for (const job of data.work) expect(html).toContain(`<h3 class="job__company">${job.company}</h3>`);
+  });
+
+  test("lists PeerCT between Runo and Mangoo, and Mangoo as freelance", () => {
+    const at = (s: string) => html.indexOf(`<h3 class="job__company">${s}</h3>`);
+    expect(at("Runo")).toBeLessThan(at("PeerCT"));
+    expect(at("PeerCT")).toBeLessThan(at("Mangoo Food Delivery"));
+    expect(html).toContain("Oct 2022 to Apr 2023");
+    expect(html).toContain("Freelance Flutter Developer");
+  });
+
+  test("splits Runo into its four pieces of work, each with its stack", () => {
+    const runo = html.slice(html.indexOf('<h3 class="job__company">Runo</h3>'), html.indexOf('<h3 class="job__company">PeerCT</h3>'));
+    // the layout orders them by length, so compare the set
+    expect([...runo.matchAll(/<h4[^>]*>([^<]+)<\/h4>/g)].map((m) => m[1]).sort()).toEqual(data.work[0].groups.map((g) => g.title).sort());
+    expect(runo.match(/class="piece__stack"/g)?.length).toBe(data.work[0].groups.filter((g) => g.stack).length);
+  });
+
+  test("puts the results strip right under the hero, every figure from the profile", () => {
+    const strip = html.slice(html.indexOf('class="stats'), html.indexOf('id="work"'));
+    expect(html.indexOf('class="stats')).toBeGreaterThan(html.indexOf('id="top"'));
+    for (const s of data.stats) { expect(strip).toContain(`>${s.value}</dd>`); expect(strip).toContain(`>${s.label}</dt>`); }
   });
 
   test("puts every bullet and skill in the HTML, so it reads without JavaScript", () => {
@@ -88,9 +110,6 @@ describe("hero", () => {
 });
 
 describe("sections", () => {
-  test("closed rows keep their detail out of layout", () => {
-    expect(css).toMatch(/\.row:not\(\[open\]\)\s*\.row__body\s*\{\s*display:\s*none/);
-  });
 
   test("each section heading carries its real token count", () => {
     const heads = [...html.matchAll(/<h2[^>]*>([^<]+)<span class="tc"[^>]*>(\d+) tokens?<\/span>/g)];

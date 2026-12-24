@@ -10,7 +10,8 @@ const job = z.strictObject({
   start: z.string().regex(/^\d{4}-\d{2}$/),
   end: z.string().regex(/^\d{4}-\d{2}$/).nullable(),
   summary: text.optional(),
-  groups: z.array(z.strictObject({ title: text, bullets: z.array(text).min(1) })).min(1),
+  // a job's pieces of work: what it was, what I did, and what it ran on
+  groups: z.array(z.strictObject({ title: text, summary: text.optional(), bullets: z.array(text).min(1), stack: z.array(text).min(1).optional() })).min(1),
 });
 
 const project = z.strictObject({
@@ -24,6 +25,8 @@ export const profileSchema = z.strictObject({
   name: text,
   role: text,
   hero: z.strictObject({ sentence: text }),
+  // results shown under the hero: real figures only, each with a plain label
+  stats: z.array(z.strictObject({ value: text, label: text })).min(3).max(5),
   contact: z.strictObject({
     email: z.email(),
     linkedin: url,

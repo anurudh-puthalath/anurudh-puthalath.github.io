@@ -1,0 +1,9 @@
+---
+// The results strip under the hero: real figures from the profile, each with a plain label.
+import { profile } from "../content/profile";
+---
+<section class="stats container" aria-label="Results">
+  <dl class="stats__list">
+    {profile.stats.map((s) => <div class="stat"><dt class="stat__label">{s.label}</dt><dd class="stat__value">{s.value}</dd></div>)}
+  </dl>
+</section>

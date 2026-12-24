@@ -41,11 +41,19 @@ describe("profile content", () => {
       p.hero.sentence,
       p.meta.title,
       p.meta.description,
-      ...p.work.flatMap((job) => [job.title, job.summary ?? "", ...job.groups.map((g) => g.title)]),
+      ...p.work.flatMap((job) => [job.title, job.summary ?? "", ...job.groups.flatMap((g) => [g.title, g.summary ?? ""])]),
+      ...p.stats.flatMap((s) => [s.value, s.label]),
       ...p.projects.map((pr) => pr.name),
       ...p.skills.map((s) => s.title),
     ].join(" | ");
     expect(notProminentWords(prominent)).toEqual([]);
+  });
+
+  test("has three to five results, each a figure and a plain label", () => {
+    const p = profileSchema.parse(data);
+    expect(p.stats.length).toBeGreaterThanOrEqual(3);
+    expect(p.stats.length).toBeLessThanOrEqual(5);
+    for (const s of p.stats) expect(s.value).toMatch(/\d/);
   });
 
   test("location is Hyderabad, open to Bengaluru and the UAE", () => {

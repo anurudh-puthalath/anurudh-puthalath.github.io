@@ -4,8 +4,9 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, on desktop the Pipeline caption sits a little apart from its drawing; pulled the stage's empty bands in */
 /* Hallmark · waive 80 · three Hairline line figures: the Pipeline beside the name, the Capacity rack beside Work, the SmartPass gate · the owner asked for them; each answers the pointer and shows what its work does */
 /* Hallmark · waive 44c · the hero ends near 650px of a 900px screen · the name and the Pipeline figure fill it, and the Work heading starts above the fold */
+/* Hallmark · waive 59 · 81px from the results strip to the Work heading · the strip closes the hero, it is not a section of its own */
 /* Hallmark · waive 72 · span.tok boxes 5px at the sides on the 104px name · token boxes hug their letters the way a tokenizer shows them; wider padding would split the name further */
-/* Hallmark · dismissed 58 · SmartPass shares a screen with the skills band at about 94 words because the owner asked for tighter spacing between sections */
+/* Hallmark · overruled 58 · the owner asked for every job in full on the page, with no word cap (24 Dec 2026): the Work screens run well past 80 words by his decision */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -21,7 +22,7 @@
 @media (any-hover: none) { .hint--fine { display: none; } .hint--touch { display: inline; } }
 
 /* The hero: the name and the sentence set in their real tokens, the Pipeline figure beside them. */
-.hero__inner { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: center; padding-block: var(--space-2xl); }
+.hero__inner { display: grid; gap: var(--space-xl) var(--gap-columns); align-items: center; padding-block: var(--space-2xl) var(--space-xl); }
 @media (min-width: 60rem) { .hero__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 .hero__text { container-type: inline-size; display: grid; justify-items: start; gap: var(--space-lg); min-width: 0; }
 /* sized to its column: the longer word, Puthalath, is about 4.7em wide with its token boxes */
@@ -53,35 +54,41 @@
 /* A heading's real token count, quiet beside it. */
 .tc { margin-left: 0.75em; color: var(--color-muted); font: 400 var(--text-sm)/1 var(--font-mono); letter-spacing: 0; white-space: nowrap; }
 
-/* An index that opens: rows under an ink rule, the company at item size, the detail one tap away. */
-.set { border-top: var(--rule-hair) solid var(--color-ink); }
-.row { border-bottom: var(--rule-hair) solid var(--color-rule); }
-.row__head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto 24px; gap: var(--space-2xs) var(--space-lg); align-items: baseline; min-height: 48px; padding-block: var(--space-lg); cursor: pointer; list-style: none; }
-.row__head::-webkit-details-marker { display: none; }
-.row__head:hover .row__title { text-decoration: underline; text-decoration-color: var(--color-focus); text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
-.row__title { grid-column: 1; font-family: var(--font-display); font-size: clamp(1.5rem, 1.2vw + 1rem, 2.25rem); font-weight: 500; line-height: 1.1; letter-spacing: var(--tracking-display); }
-.row__meta { grid-column: 1; color: var(--color-ink-2); }
-.row__date { grid-column: 2; grid-row: 1; color: var(--color-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.row__mark { grid-column: 3; grid-row: 1; position: relative; align-self: center; width: 16px; height: 16px; transition: transform var(--dur-short) var(--ease-in-out); }
-.row__mark::before, .row__mark::after { content: ""; position: absolute; inset: 50% 0 auto; border-top: var(--rule-hair) solid var(--color-ink); }
-.row__mark::after { transform: rotate(90deg); }
-.row[open] .row__mark { transform: rotate(45deg); }
-.row:not([open]) .row__body { display: none; }
-.row__body { padding-bottom: var(--space-xl); animation: body-in var(--dur-long) var(--ease-out) both; }
-.row__body > p { max-width: 64ch; color: var(--color-ink-2); }
-.groups { display: grid; gap: var(--space-xl) var(--gap-columns); margin-top: var(--space-lg); }
-@media (min-width: 60rem) { .groups { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }
-.group h3 { font-size: var(--text-lg); letter-spacing: 0; }
-.group ul { margin: var(--space-sm) 0 0; padding-left: 1.1em; max-width: 60ch; }
-.group li + li { margin-top: var(--space-xs); }
-.group li::marker { color: var(--color-muted); }
-@keyframes body-in { from { opacity: 0; transform: translateY(8px); } }
-@media (max-width: 40rem) { .row__head { grid-template-columns: minmax(0, 1fr) 24px; } .row__date { grid-column: 1; grid-row: auto; } .row__mark { grid-column: 2; } }
+/* The results strip under the hero: big figures, plain labels. */
+.stats { padding-block: 0 var(--space-lg); }
+.stats__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--space-lg) var(--gap-columns); margin: 0; padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-ink); }
+.stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-2xs); }
+.stat__value { margin: 0; font-family: var(--font-display); font-size: clamp(2.25rem, 2vw + 1.5rem, 3.25rem); font-weight: 500; line-height: 1.1; letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+.stat__label { max-width: 28ch; color: var(--color-ink-2); }
+
+/* Work: every job in full. The current job leads, its pieces of work as panels; earlier jobs side by side below. */
+.job + .job, .before { margin-top: var(--space-2xl); }
+.job__head { max-width: 64ch; }
+.job__company { font-size: clamp(1.75rem, 1.4vw + 1.2rem, 2.5rem); line-height: 1.1; letter-spacing: var(--tracking-display); }
+.job__role { margin-top: var(--space-xs); color: var(--color-ink-2); }
+.job__date { margin-left: var(--space-sm); color: var(--color-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.job__summary { margin-top: var(--space-xs); color: var(--color-ink-2); }
+.job__lead { display: grid; gap: var(--space-xl) var(--gap-columns); margin-top: var(--space-xl); }
+@media (min-width: 60rem) { .job__lead { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; } }
+.pieces { display: grid; gap: var(--space-lg); margin-top: var(--space-lg); }
+.pieces__side { display: grid; gap: var(--space-lg); align-content: start; }
+@media (min-width: 60rem) { .pieces { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .pieces__side { align-content: stretch; } }
+.piece { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-lg); background: var(--color-paper-hi); border-radius: var(--radius-card); min-width: 0; }
+.piece > * { margin: 0; }
+.piece--plain { padding: 0; background: none; margin-top: var(--space-md); }
+.piece__title { font-size: var(--text-lg); letter-spacing: 0; }
+.piece__summary { color: var(--color-muted); }
+.piece__list { margin: 0; padding-left: 1.1em; }
+.piece__list li + li { margin-top: var(--space-xs); }
+.piece__list li::marker { color: var(--color-muted); }
+.piece__stack { margin-top: auto; padding-top: var(--space-xs); color: var(--color-muted); font: 400 var(--text-sm)/1.5 var(--font-mono); }
+.before { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-2xl) var(--gap-columns); padding-top: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.before .job { margin-top: 0; }
+.before .job__company { font-size: clamp(1.5rem, 1vw + 1.1rem, 2rem); }
 
 /* Hairline figures: the engine's classes, recoloured to the page. The bright stroke is coral-ink, the one highlight. */
-.work { display: grid; gap: var(--space-2xl) var(--gap-columns); }
 .projects { display: grid; gap: var(--space-2xl) var(--gap-columns); }
-@media (min-width: 60rem) { .work, .projects { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; } .work .figure { position: sticky; top: var(--space-xl); } .projects { align-items: center; } }
+@media (min-width: 60rem) { .projects { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; } }
 .figure { margin: 0; min-width: 0; --hairline-plate: var(--color-paper); --hairline-hi: var(--color-focus); --hairline-edge: var(--color-ink); --hairline-mid: color-mix(in oklab, var(--color-ink) 55%, transparent); --hairline-lo: color-mix(in oklab, var(--color-ink) 22%, transparent); --hairline-stroke: 1; }
 .figure__stage { aspect-ratio: 5 / 4; width: 100%; max-width: 30rem; margin-inline: auto; }
 /* the drawing is wide and low: pull the caption and the text below up into the stage's empty bands */
@@ -110,5 +117,4 @@
 .contact__list dt { color: var(--color-muted); font: 400 var(--text-sm)/1.4 var(--font-mono); }
 .contact__list dd { margin: var(--space-2xs) 0 0; overflow-wrap: anywhere; }
 .contact__list a { display: inline-flex; align-items: center; min-height: 32px; }
-@media (prefers-reduced-motion: reduce) { .row__body { animation: none; } }
 @media (max-width: 40rem) { .section, .band { padding-block: var(--space-2xl); } .contact { padding-top: var(--space-2xl); } }

@@ -1,0 +1,12 @@
+---
+// One piece of work: its name, a line on what it is, what I did, and what it ran on.
+import type { Job } from "../content/schema";
+interface Props { g: Job["groups"][number]; plain?: boolean }
+const { g, plain = false } = Astro.props;
+---
+<div class:list={["piece", { "piece--plain": plain }]}>
+  {!plain && <h4 class="piece__title">{g.title}</h4>}
+  {g.summary && !plain && <p class="piece__summary">{g.summary}</p>}
+  <ul class="piece__list">{g.bullets.map((b) => <li>{b}</li>)}</ul>
+  {g.stack && <p class="piece__stack">{g.stack.join(", ")}</p>}
+</div>
