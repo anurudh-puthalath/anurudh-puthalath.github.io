@@ -1,10 +1,15 @@
 import { describe, expect, test } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import data from "../src/content/profile.json";
 import { neverWords, phoneNumbers } from "./guard";
-import { advanceEm } from "../src/lib/wordmark";
+import { tokenize, tokenCount } from "../src/lib/tokenizer";
+
+const text = (h: string) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;/g, "'");
+const ids = (h: string) => [...h.matchAll(/<span class="tok"[^>]*data-id="(\d+)"/g)].map((m) => Number(m[1]));
 
 const html = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
+const cssDir = new URL("../dist/_astro/", import.meta.url);
+const css = readdirSync(cssDir).filter((f) => f.endsWith(".css")).map((f) => readFileSync(new URL(f, cssDir), "utf8")).join("\n");
 
 describe("built page", () => {
   test("page is English and noindexed", () => {
@@ -48,61 +53,60 @@ describe("built page", () => {
 
 describe("hero", () => {
   const hero = html.slice(html.indexOf('id="top"'), html.indexOf('id="work"'));
+  const h1 = hero.slice(hero.indexOf("<h1"), hero.indexOf("</h1>"));
+  const claim = hero.slice(hero.indexOf('class="hero__claim'), hero.indexOf("</p>", hero.indexOf('class="hero__claim')));
 
-  test("sets the name as the h1, one line per word", () => {
-    expect(hero).toMatch(/<h1[^>]*aria-label="Anurudh Puthalath"/);
-    expect(hero.match(/class="wm__line"/g)?.length).toBe(2);
+  test("sets the name as the h1, split into its real tokens", () => {
+    expect(text(h1).replace(/^[^>]*>/, "")).toBe(data.name);
+    expect(ids(h1)).toEqual(tokenize(data.name).map((t) => t.id));
   });
 
-  test("draws four guides per line, hidden from screen readers", () => {
-    expect(hero.match(/class="wm__guide"/g)?.length).toBe(8);
-    expect(hero).toMatch(/class="wm__guides" aria-hidden="true"/);
+  test("sets the sentence in its real tokens", () => {
+    expect(text(claim).replace(/^[^>]*>/, "")).toBe(data.hero.sentence);
+    expect(ids(claim)).toEqual(tokenize(data.hero.sentence).map((t) => t.id));
   });
 
-  test("readouts state the font's real metrics", () => {
-    for (const r of ["Ascender 800", "Cap height 700", "x-height 520", "Baseline 0"]) expect(hero).toContain(r);
-    expect(hero).not.toContain("Descender");
-  });
-
-  test("names the face and its units in a caption strip", () => {
-    expect(hero).toContain("Hedvig Letters Serif, units of 1000");
+  test("names the tokenizer and the name's token count", () => {
+    expect(hero).toContain(`${tokenize(data.name).length} tokens`);
+    expect(hero).toContain("o200k_base");
   });
 
   test("carries only the name, one sentence and the actions", () => {
     expect(hero.match(/<p\b/g)?.length).toBe(2);
-    expect(hero).toContain(data.hero.sentence);
     expect(hero).toMatch(/class="btn btn--primary[^"]*" href="mailto:/);
+  });
+
+  test("carries the Pipeline figure with its read-out", () => {
+    expect(hero).toMatch(/data-hairline-slot="pipeline"/);
+    expect(hero).toMatch(/data-hairline-read/);
+    expect(html).toMatch(/<script type="module" src="\/figures\/pipeline\.js"/);
+  });
+
+  test("the stream sweep is off under reduced motion", () => {
+    expect(css).toMatch(/prefers-reduced-motion:\s*reduce\)\{[^}]*\.tok[^{]*\{[^}]*animation:none/);
   });
 });
 
 describe("sections", () => {
-  const { readdirSync } = require("node:fs") as typeof import("node:fs");
-  const dir = new URL("../dist/_astro/", import.meta.url);
-  const css = readdirSync(dir).filter((f) => f.endsWith(".css")).map((f) => readFileSync(new URL(f, dir), "utf8")).join("\n");
-
   test("closed rows keep their detail out of layout", () => {
     expect(css).toMatch(/\.row:not\(\[open\]\)\s*\.row__body\s*\{\s*display:\s*none/);
   });
 
-  test("heading dimension lines start undrawn only when the reveal script has run", () => {
-    expect(css).toMatch(/\.js-reveal [^{]*h2:not\(\.is-in\) \.dim__line\{transform:scaleX\(0\)/);
-    expect(html).toContain("js-reveal");
+  test("each section heading carries its real token count", () => {
+    const heads = [...html.matchAll(/<h2[^>]*>([^<]+)<span class="tc"[^>]*>(\d+) tokens?<\/span>/g)];
+    expect(heads.map((m) => m[1].trim())).toEqual(["Work since 2021", "SmartPass", "Skills and education", "Contact"]);
+    for (const [, t, n] of heads) expect(Number(n)).toBe(tokenCount(t.trim()));
+    expect(html).toContain(">1 token</span>");
   });
 
-  test("the title block fills a three-by-three grid", () => {
-    const block = html.slice(html.indexOf('class="titleblock"'));
-    expect(block.match(/<dt>/g)?.length).toBe(9);
+  test("keeps none of the drawing-sheet devices", () => {
+    for (const c of ["ruler", "dim__line", "wm__guide", "crop", "titleblock", "sheet"]) expect(html).not.toMatch(new RegExp(`class="[^"]*\\b${c}\\b`));
+    expect(css).not.toMatch(/\.ruler|\.dim__|\.crop|\.titleblock/);
   });
 
-  test("each section heading carries a dimension line labelled with its true width in font units", () => {
-    const heads = [...html.matchAll(/<h2[^>]*>([^<]+)<span class="dim"[^>]*>.*?<span class="dim__label">(\d+)<\/span>/g)];
-    expect(heads.map((m) => m[1].trim())).toEqual(["Work since 2021", "SmartPass", "Skills and education"]);
-    for (const [, text, label] of heads) expect(Number(label)).toBe(Math.round(advanceEm(text.trim(), -0.022) * 1000));
-  });
-
-  test("the margin ruler links every section", () => {
-    const ruler = html.slice(html.indexOf('class="ruler"'), html.indexOf("</nav>", html.indexOf('class="ruler"')));
-    expect([...ruler.matchAll(/href="#([a-z]+)"/g)].map((m) => m[1])).toEqual(["work", "projects", "skills", "contact"]);
+  test("the contact list names every way to reach me", () => {
+    const contact = html.slice(html.indexOf('id="contact"'));
+    expect([...contact.matchAll(/<dt>([^<]+)<\/dt>/g)].map((m) => m[1])).toEqual(["Email", "LinkedIn", "GitHub", "Resume", "Based in", "Open to"]);
   });
 });
 
@@ -130,7 +134,7 @@ describe("link previews and search", () => {
   });
 });
 
-test("Resume links point at the PDF in the nav, hero and title block", () => {
+test("Resume links point at the PDF in the nav, hero and contact list", () => {
   expect(html.match(/href="\/resume\.pdf" download/g)?.length).toBe(3);
 });
 

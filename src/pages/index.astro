@@ -5,18 +5,16 @@ import Hero from "../components/Hero.astro";
 import WorkIndex from "../components/WorkIndex.astro";
 import Projects from "../components/Projects.astro";
 import Skills from "../components/Skills.astro";
-import TitleBlock from "../components/TitleBlock.astro";
-import Ruler from "../components/Ruler.astro";
+import Contact from "../components/Contact.astro";
 import { profile } from "../content/profile";
 ---
 <Base title={profile.meta.title} description={profile.meta.description}>
   <Nav />
-  <Ruler />
   <main>
     <Hero />
     <WorkIndex />
     <Projects />
     <Skills />
   </main>
-  <TitleBlock />
+  <Contact />
 </Base>

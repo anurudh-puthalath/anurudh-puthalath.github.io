@@ -1,7 +1,7 @@
 ---
-import "@fontsource/hedvig-letters-serif/400.css";
 import "@fontsource/geist/400.css";
 import "@fontsource/geist/500.css";
+import "@fontsource/geist-mono/400.css";
 import "../styles/site.css";
 import { profile } from "../content/profile";
 
@@ -49,14 +49,5 @@ const person = {
   </head>
   <body>
     <slot />
-    <script>
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-        document.documentElement.classList.add("js-reveal");
-        const io = new IntersectionObserver((entries) => {
-          for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-        }, { rootMargin: "0px 0px -15% 0px" });
-        document.querySelectorAll("main h2").forEach((h) => io.observe(h));
-      }
-    </script>
   </body>
 </html>

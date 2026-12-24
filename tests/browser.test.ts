@@ -26,69 +26,53 @@ describe.skipIf(!CHROME)("on a phone", () => {
 
   afterAll(async () => { await browser?.close(); server?.close(); });
 
-  test("tapping a letter of the name keeps its measurement on screen", async () => {
+  const open = async (width: number, height: number, phone = false) => {
     const page = await browser.newPage();
-    await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+    await page.setViewport({ width, height, isMobile: phone, hasTouch: phone });
     await page.goto(base, { waitUntil: "networkidle0" });
-    // the centre of the "h" that ends "Anurudh"
-    const at = await page.evaluate(() => {
-      const node = document.querySelector(".wm__word")!.firstChild!;
-      const r = document.createRange(); r.setStart(node, 6); r.setEnd(node, 7);
-      const b = r.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
-    });
+    return page;
+  };
+
+  test("tapping a token of the name shows its token ID", async () => {
+    const page = await open(390, 844, true);
+    const at = await page.$$eval("h1 .tok", (els) => { const b = els[2].getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; });
     await page.touchscreen.tap(at.x, at.y);
     await new Promise((r) => setTimeout(r, 400));
-    expect(await page.$eval(".wm__measure-label", (e) => e.textContent)).toMatch(/^h \d+$/);
+    expect(await page.$eval(".tokread", (e) => e.textContent)).toMatch(/udh.*115904/);
   }, 30_000);
 
-  test("at 320 px no title-block link spills out of its cell", async () => {
-    const page = await browser.newPage();
-    await page.setViewport({ width: 320, height: 700, isMobile: true, hasTouch: true });
-    await page.goto(base, { waitUntil: "networkidle0" });
-    const spill = await page.$$eval(".titleblock dd a", (as) => as.filter((a) => a.getBoundingClientRect().right > a.closest("div")!.getBoundingClientRect().right).map((a) => a.textContent));
+  test("at 320 px no contact link spills out of the list", async () => {
+    const page = await open(320, 700, true);
+    const { n, spill } = await page.$$eval(".contact dd a", (as) => ({ n: as.length, spill: as.filter((a) => a.getBoundingClientRect().right > a.closest("dl")!.getBoundingClientRect().right + 0.5).map((a) => a.textContent) }));
+    expect(n).toBeGreaterThanOrEqual(4);
     expect(spill).toEqual([]);
   }, 30_000);
 
-  test("at 320 px the visible readouts do not overlap", async () => {
-    const page = await browser.newPage();
-    await page.setViewport({ width: 320, height: 700, isMobile: true, hasTouch: true });
-    await page.goto(base, { waitUntil: "networkidle0" });
-    await new Promise((r) => setTimeout(r, 900));
-    const hits = await page.$$eval(".wm__readout", (els) => {
-      const rs = els.map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0);
-      let n = 0;
-      for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) {
-        const a = rs[i], b = rs[j];
-        if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) n++;
-      }
-      return n;
-    });
-    expect(hits).toBe(0);
+  test("at 320 px nothing scrolls sideways", async () => {
+    const page = await open(320, 700, true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }, 30_000);
 
   test("the name never grows as the screen narrows past 640 px", async () => {
-    const size = async (w: number) => {
-      const page = await browser.newPage();
-      await page.setViewport({ width: w, height: 800 });
-      await page.goto(base, { waitUntil: "networkidle0" });
-      return page.$eval(".wm", (e) => parseFloat(getComputedStyle(e).fontSize));
-    };
+    const size = async (w: number) => (await open(w, 800)).$eval("h1", (e) => parseFloat(getComputedStyle(e).fontSize));
     expect(await size(600)).toBeLessThanOrEqual(await size(1280));
   }, 30_000);
 
-  test("on a wide screen the ruler's marker follows the scroll, and on a phone the ruler is hidden", async () => {
-    const page = await browser.newPage();
-    await page.setViewport({ width: 1440, height: 900 });
-    await page.goto(base, { waitUntil: "networkidle0" });
-    const y = () => page.$eval(".ruler__marker", (e) => new DOMMatrix(getComputedStyle(e).transform).m42);
-    const top = await y();
-    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
-    await new Promise((r) => setTimeout(r, 300));
-    expect(await y()).toBeGreaterThan(top + 100);
-    const phone = await browser.newPage();
-    await phone.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
-    await phone.goto(base, { waitUntil: "networkidle0" });
-    expect(await phone.$eval(".ruler", (e) => getComputedStyle(e).display)).toBe("none");
+  test("at 1280 by 800 the name, sentence and primary action are above the fold, beside the figure", async () => {
+    const page = await open(1280, 800);
+    const r = await page.evaluate(() => {
+      const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      return { action: box(".btn--primary").bottom, text: box(".hero__text").right, fig: box(".hero .figure").left, figTop: box(".hero .figure").top };
+    });
+    expect(r.action).toBeLessThanOrEqual(800);
+    expect(r.fig).toBeGreaterThanOrEqual(r.text);
+    expect(r.figTop).toBeLessThan(800);
+  }, 30_000);
+
+  test("on a phone the figure comes after the actions", async () => {
+    const page = await open(390, 844, true);
+    const r = await page.evaluate(() => ({ action: document.querySelector(".hero .actions")!.getBoundingClientRect().bottom, fig: document.querySelector(".hero .figure")!.getBoundingClientRect().top }));
+    expect(r.fig).toBeGreaterThan(r.action);
   }, 30_000);
 });
 

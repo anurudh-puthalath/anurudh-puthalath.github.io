@@ -2,10 +2,10 @@
 import { profile } from "../content/profile";
 import { span } from "../lib/dates";
 import Figure from "./Figure.astro";
-import Dim from "./Dim.astro";
+import TokenCount from "./TokenCount.astro";
 ---
 <section class="section container" id="work" aria-labelledby="work-title">
-  <h2 id="work-title">Work since 2021<Dim text="Work since 2021" /></h2>
+  <h2 id="work-title">Work since 2021<TokenCount text="Work since 2021" /></h2>
   <div class="work">
   <div class="set">
     {profile.work.map((job) => (

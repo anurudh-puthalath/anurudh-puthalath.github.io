@@ -1,22 +1,19 @@
 ---
 import { profile } from "../content/profile";
 import { hasPublicFile } from "../lib/assets";
-const { name, role, contact } = profile;
+import TokenCount from "./TokenCount.astro";
+const { contact } = profile;
 const resume = hasPublicFile(contact.resume);
-const updated = new Date().toISOString().slice(0, 10);
 const handle = (u: string) => u.replace(/\/$/, "").split("/").at(-1)!;
 ---
-<footer class="container" id="contact" aria-labelledby="contact-title">
-  <h2 id="contact-title" class="visually-hidden">Contact</h2>
-  <dl class="titleblock">
-    <div><dt>Name</dt><dd>{name}</dd></div>
-    <div><dt>Role</dt><dd>{role}</dd></div>
-    <div><dt>Based in</dt><dd>{contact.location.base}</dd></div>
-    <div><dt>Open to</dt><dd>{contact.location.openTo.join(" and ")}</dd></div>
+<footer class="contact container" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Contact<TokenCount text="Contact" /></h2>
+  <dl class="contact__list">
     <div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
     <div><dt>LinkedIn</dt><dd><a href={contact.linkedin}>{handle(contact.linkedin)}</a></dd></div>
     <div><dt>GitHub</dt><dd><a href={contact.github}>{handle(contact.github)}</a></dd></div>
     {resume && <div><dt>Resume</dt><dd><a href={contact.resume} download>PDF</a></dd></div>}
-    <div><dt>Updated</dt><dd><time datetime={updated}>{updated}</time></dd></div>
+    <div><dt>Based in</dt><dd>{contact.location.base}</dd></div>
+    <div><dt>Open to</dt><dd>{contact.location.openTo.join(" and ")}</dd></div>
   </dl>
 </footer>

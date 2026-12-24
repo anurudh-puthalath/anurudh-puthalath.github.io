@@ -68,7 +68,7 @@
   "projects": [
     {
       "name": "SmartPass",
-      "summary": "QR check-in app and admin app built for campus-wide use at NIT Puducherry, agreed with the dean, never launched",
+      "summary": "QR check-in and admin apps for campus-wide use at NIT Puducherry, agreed with the dean, never launched",
       "stack": [
         "Flutter",
         "Firebase",

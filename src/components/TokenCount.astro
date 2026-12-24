@@ -1,0 +1,7 @@
+---
+// A heading's real token count, set quietly beside it.
+import { tokenCount } from "../lib/tokenizer";
+interface Props { text: string }
+const n = tokenCount(Astro.props.text);
+---
+<span class="tc" aria-hidden="true">{n} {n === 1 ? "token" : "tokens"}</span>

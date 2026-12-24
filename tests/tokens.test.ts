@@ -21,6 +21,7 @@ test("tokens.css declares the approved palette", () => {
 });
 
 test("font tokens point at the self-hosted families", () => {
-  expect(css).toMatch(/--font-display:\s*"Hedvig Letters Serif"/);
+  expect(css).toMatch(/--font-display:\s*"Geist"/);
   expect(css).toMatch(/--font-body:\s*"Geist"/);
+  expect(css).toMatch(/--font-mono:\s*"Geist Mono"/);
 });

@@ -1,0 +1,11 @@
+---
+// Text set in its real tokens. Each token is a span holding its ID; a token's leading space stays outside
+// its box as plain text, so lines still break between words and the text reads exactly as written.
+import { tokenize } from "../lib/tokenizer";
+interface Props { text: string; start?: number; words?: boolean }
+const { text, start = 0, words = false } = Astro.props;
+const toks = tokenize(text).map((t, i) => ({ ...t, i: start + i, spaced: t.text.startsWith(" ") }));
+const groups: (typeof toks)[] = [];
+for (const t of toks) if (t.spaced || !groups.length) groups.push([t]); else groups.at(-1)!.push(t);
+---
+{groups.map((g, gi) => <Fragment>{gi > 0 && " "}<span class={words ? "word" : "w"}>{g.map((t) => <span class="tok" data-id={t.id} data-text={t.text} style={`--i:${t.i}`}>{t.spaced ? t.text.slice(1) : t.text}</span>)}</span></Fragment>)}

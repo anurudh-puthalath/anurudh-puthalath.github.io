@@ -9,24 +9,29 @@ const root = new URL("..", import.meta.url).pathname;
 const profile = JSON.parse(readFileSync(join(root, "src/content/profile.json"), "utf8"));
 const tokens = readFileSync(join(root, "src/styles/tokens.css"), "utf8");
 const font = (p) => `file://${join(root, "node_modules", p)}`;
-// Guide positions in em for a line-height 1 box, from the face's metrics (see src/lib/wordmark.ts).
-const g = { asc: 0.05, cap: 0.15, x: 0.33, base: 0.85 };
+// The name in its real o200k_base tokens, as on the page (see src/lib/tokenizer.ts).
+const { Tiktoken } = await import("js-tiktoken/lite");
+const enc = new Tiktoken((await import("js-tiktoken/ranks/o200k_base")).default);
+const ids = enc.encode(profile.name);
+const words = [];
+for (const id of ids) { const t = enc.decode([id]); if (t.startsWith(" ") || !words.length) words.push([]); words.at(-1).push(t.trim()); }
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 ${tokens}
-@font-face { font-family: "Hedvig Letters Serif"; src: url(${font("@fontsource/hedvig-letters-serif/files/hedvig-letters-serif-latin-400-normal.woff2")}); }
+@font-face { font-family: "Geist"; font-weight: 400; src: url(${font("@fontsource/geist/files/geist-latin-400-normal.woff2")}); }
 @font-face { font-family: "Geist"; font-weight: 500; src: url(${font("@fontsource/geist/files/geist-latin-500-normal.woff2")}); }
+@font-face { font-family: "Geist Mono"; font-weight: 400; src: url(${font("@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2")}); }
 html, body { margin: 0; width: 1200px; height: 630px; }
-body { box-sizing: border-box; padding: 72px 80px; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body);
-  background-image: radial-gradient(circle at 1px 1px, var(--color-dot) 1px, transparent 1.4px); background-size: 24px 24px; }
-.cap { display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--color-ink); color: var(--color-muted); font: 500 18px/1 var(--font-body); }
-.wm { position: relative; margin-top: 76px; font: 400 116px/1 var(--font-display); letter-spacing: -0.022em; white-space: nowrap; }
-.wm i { position: absolute; left: 0; right: -80px; border-top: 2px solid var(--color-accent); }
-.claim { margin-top: 64px; max-width: 30ch; font: 400 44px/1.12 var(--font-display); letter-spacing: -0.022em; }
-.url { position: absolute; left: 80px; bottom: 56px; color: var(--color-muted); font: 500 20px/1 var(--font-body); }
+body { box-sizing: border-box; padding: 80px; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); }
+.wm { font: 500 124px/1 var(--font-display); letter-spacing: -0.035em; }
+.wm div + div { margin-top: 10px; }
+.wm span { display: inline-block; margin: 0 2px; padding: 2px 6px 6px; border-radius: 12px; background: var(--color-paper-2); }
+.read { margin-top: 28px; color: var(--color-muted); font: 400 24px/1 var(--font-mono); }
+.claim { margin-top: 40px; max-width: 30ch; font: 400 40px/1.2 var(--font-display); letter-spacing: -0.015em; }
+.url { position: absolute; right: 80px; bottom: 72px; color: var(--color-muted); font: 400 22px/1 var(--font-mono); }
 </style></head><body>
-<div class="cap"><span>Hedvig Letters Serif, units of 1000</span><span>${profile.role}</span></div>
-<div class="wm">${profile.name}${Object.values(g).map((y) => `<i style="top:${y}em"></i>`).join("")}</div>
+<div class="wm">${words.map((w) => `<div>${w.map((t) => `<span>${t}</span>`).join("")}</div>`).join("")}</div>
+<div class="read">${ids.length} tokens in o200k_base</div>
 <p class="claim">${profile.hero.sentence}</p>
 <div class="url">anurudh-puthalath.github.io</div>
 </body></html>`;
